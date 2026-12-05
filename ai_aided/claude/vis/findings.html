@@ -138,7 +138,7 @@ svg text { fill: var(--ink-2); font-size: 14px; }
   <section class="card">
     <div class="num">Takeaway 7 <span class="tag">tested by editing images</span></div>
     <h2>What does <i>not</i> confuse the model</h2>
-    <p class="say">Some things looked like they might matter, so we changed them on purpose. The answers barely moved.</p>
+    <p class="say">Some things looked like they might matter, so we changed them on purpose. The answers barely moved. (Numbers: share of the galaxies given the answer named in each row, before and after the edit; for distance, closest fifth vs farthest fifth.)</p>
     <div class="nope" id="t6"></div>
     <p class="note">Colour is the important one: in the real images, red irregular galaxies <i>are</i> called Elliptical far more often than blue ones, so it looked like the model judges by colour. The test shows it doesn't. The volunteers do call red irregular galaxies “smooth” more often than blue ones (37% vs 28%), so a smoother shape, not the colour itself, is the likely reason.</p>
   </section>
@@ -181,17 +181,27 @@ function pairs(id, group, beforeTxt, afterTxt) {
     <figcaption><span>${beforeTxt}<br><b>${C5[e.pred_before]}</b></span><span>${afterTxt}<br><b>${C5[e.pred_after]}</b></span></figcaption></figure>`).join("");
 }
 // simple horizontal bars: [{label, v, hi, gap}]
-function bars(id, rows, max = 1) {
-  const LW = 280, BW = 400, BH = 46, W = LW + BW + 60, H = rows.length * BH;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+// axis: title of the value axis (what the % means); rowsTitle: title of the label column
+function bars(id, rows, max = 1, axis = "", rowsTitle = "") {
+  const LW = 280, BW = 400, BH = 46, TOP = 26, W = LW + BW + 60, H = TOP + rows.length * BH + 30;
+  const ticks = [0, max / 2, max];
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${axis}">`;
+  s += `<text x="${LW}" y="14" style="fill:var(--ink-2);font-size:13px;font-weight:600">${axis} →</text>`;
+  if (rowsTitle) s += `<text x="${LW - 12}" y="14" text-anchor="end" style="fill:var(--ink-2);font-size:13px;font-weight:600">${rowsTitle}</text>`;
+  ticks.forEach(t => {
+    const x = LW + t / max * BW;
+    s += `<line x1="${x}" x2="${x}" y1="${TOP + 4}" y2="${TOP + rows.length * BH + 4}" stroke="var(--grid)" stroke-dasharray="3 3"/>
+      <text x="${x}" y="${TOP + rows.length * BH + 22}" text-anchor="middle" style="fill:var(--muted);font-size:12px">${Math.round(t * 100)}%</text>`;
+  });
   rows.forEach((r, i) => {
-    const y = i * BH, w = Math.max(2, r.v / max * BW);
+    const y = TOP + i * BH, w = Math.max(2, r.v / max * BW);
     s += `<text x="${LW - 12}" y="${y + 28}" text-anchor="end" style="fill:var(--ink)${r.hi ? ";font-weight:600" : ""}">${r.label}</text>
-      <rect x="${LW}" y="${y + 10}" width="${BW}" height="24" rx="6" fill="var(--surface-2)"/>
+      <rect x="${LW}" y="${y + 10}" width="${BW}" height="24" rx="6" fill="var(--surface-2)" fill-opacity=".6"/>
       <rect x="${LW}" y="${y + 10}" width="${w}" height="24" rx="6" fill="${r.hi ? "var(--hi)" : "var(--base)"}"/>
       <text x="${LW + w + 10}" y="${y + 28}" style="fill:var(--ink);font-weight:600;font-size:16px">${pct(r.v)}</text>`;
     if (r.gap) s += `<line x1="0" x2="${W}" y1="${y + BH + 1}" y2="${y + BH + 1}" stroke="var(--grid)"/>`;
   });
+  s += `<line x1="${LW}" x2="${LW + BW}" y1="${TOP + rows.length * BH + 6}" y2="${TOP + rows.length * BH + 6}" stroke="var(--muted)"/>`;
   $(id).innerHTML = s + "</svg>";
 }
 
@@ -203,7 +213,7 @@ $("lede").textContent = `We tested the galaxy classifier on ${VAL.length.toLocal
   bars("t1-chart", [
     { label: "All other galaxy types", v: share(rest, ok) },
     { label: "Irregular galaxies", v: share(dist, ok), hi: true },
-  ]);
+  ], 1, "Share recognised correctly", "Validation images");
   $("t1-say").innerHTML = `It recognises <b>only ${pct(share(dist, ok))}</b> of irregular galaxies, compared with ${pct(share(rest, ok))} for all other types. When it gets them wrong, it mostly calls them <b>Spiral (${pct(share(dist, d => d.pred === 0))})</b> or <b>Elliptical (${pct(share(dist, d => d.pred === 1))})</b>.`;
   const wrong = dist.filter(d => !ok(d)).sort((a, b) => b.conf - a.conf);
   examples("t1-ex", [...wrong.filter(d => d.pred === 0).slice(0, 3), ...wrong.filter(d => d.pred === 1).slice(0, 3)], d => `called ${C5[d.pred]}`);
@@ -216,7 +226,7 @@ $("lede").textContent = `We tested the galaxy classifier on ${VAL.length.toLocal
     { label: "Spirals, unchanged", v: E(sp1, "original") },
     { label: "Spirals, shrunk to half size", v: E(sp1, "shrink"), hi: true },
     { label: "Spirals, blurred (same size)", v: E(sp2, "blur"), hi: true },
-  ], 0.5);
+  ], 0.5, "Share of spirals called Elliptical", "Edit applied");
   const dist = VAL.filter(d => d.l10 === 0 && d.q[1] != null).sort((a, b) => a.q[1] - b.q[1]), cut = Math.round(dist.length * 0.4);
   $("t2-say").innerHTML = `In the real images, small irregular galaxies are called Elliptical much more often than large ones (${pct(share(dist.slice(0, cut), d => d.pred === 1))} vs ${pct(share(dist.slice(cut), d => d.pred === 1))}). To find the cause, we edited the same spirals. <b>Shrinking</b> them, or just <b>blurring</b> them at the same size, makes the model call them Elliptical far more often (chart). So the cause is the <b>loss of detail</b>, not the size itself. Real ellipticals stay ellipticals (${pct(share(of(T1, 1), t => t.shrink === 1))} after shrinking).`;
   pairs("t2-ex1", "shrink", "unchanged", "shrunk");
@@ -234,7 +244,7 @@ $("lede").textContent = `We tested the galaxy classifier on ${VAL.length.toLocal
     { label: "Moved off-centre · irregular", v: ch(of(T2, 3), "shift"), hi: true, gap: true },
     { label: "Blurred · spirals & ellipticals", v: ch(others2, "blur") },
     { label: "Blurred · irregular", v: ch(of(T2, 3), "blur"), hi: true },
-  ], 0.5);
+  ], 0.5, "Share of answers that change after the edit", "Edit · true class");
   $("t3-say").innerHTML = `A galaxy is still the same galaxy when the picture is rotated or moved, and the model was even trained on rotated images. Still, these small changes <b>flip the answer for many irregular galaxies</b>: ${pct(ch(of(T1, 3), "rot90"))} after rotating and ${pct(ch(of(T2, 3), "shift"))} after moving, far more than for spirals and ellipticals (chart: share of answers that change). For irregular galaxies the model is unsure and close to a tipping point: the ones whose answer flips when rotated were already unsure (median confidence 70%, against 94% for those that stay the same).`;
   pairs("t3-ex", "rotate", "original", "rotated 90°");
 }
@@ -250,7 +260,7 @@ $("lede").textContent = `We tested the galaxy classifier on ${VAL.length.toLocal
     { label: "Cigar ellipticals · new images", v: acc(VAL, d => d.l10 === 4), hi: true, gap: true },
     { label: "All other types · training images", v: acc(TR, common) },
     { label: "All other types · new images", v: acc(VAL, common) },
-  ]);
+  ], 1, "Share recognised correctly", "True class · images");
   $("t4-say").innerHTML = `For most galaxy types, the model does about as well on new images as on the images it was trained on. For the two <b>rarest</b> types it doesn't: irregular galaxies drop from <b>${pct(acc(TR, d => d.l10 === 0))} to ${pct(acc(VAL, d => d.l10 === 0))}</b>, cigar-shaped ellipticals from ${pct(acc(TR, d => d.l10 === 4))} to ${pct(acc(VAL, d => d.l10 === 4))} (chart: share correct). This looks like memorisation: the model seems to have remembered the few examples it saw rather than learned what these galaxies look like. Their rarity may be one reason, but we can't prove that without retraining the model. Even on its training images it gets ${pct(1 - acc(TR, d => d.l10 === 0))} of irregular galaxies wrong, and the volunteers' votes show why: many of them are spirals that are also disturbed, so two answers fit.`;
 }
 
@@ -260,7 +270,7 @@ $("lede").textContent = `We tested the galaxy classifier on ${VAL.length.toLocal
   bars("t5-chart", [
     { label: "Mistakes, less than 90% sure", v: 1 - sure.length / wrong.length },
     { label: "Mistakes, 90% sure or more", v: sure.length / wrong.length, hi: true },
-  ]);
+  ], 1, `Share of all ${wrong.length} mistakes`, "Model confidence");
   $("t5-say").innerHTML = `Of its ${wrong.length} mistakes, <b>${sure.length} (about 1 in 3)</b> were made while the model was at least 90% sure. So you can't rely on its confidence to spot when it's wrong. Almost half of these confident mistakes (${sure.filter(d => d.l10 === 0).length}) are irregular galaxies again.`;
   examples("t5-ex", sure.sort((a, b) => b.conf - a.conf).slice(0, 6), d => `${NICE[d.l10]} → ${C5[d.pred]}`);
 }
@@ -269,8 +279,11 @@ $("lede").textContent = `We tested the galaxy classifier on ${VAL.length.toLocal
 {
   const MD = window.MAP_DATA, REG = new Map(MD.points), regs = new Map(MD.regions.map(r => [r.id, r]));
   const pts = VAL.filter(d => d.xy);
-  const W = 760, H = 560, pad = 12, X = v => pad + v * (W - 2 * pad), Y = v => pad + (1 - v) * (H - 2 * pad);
+  const W = 760, H = 560, pad = 12, X = v => 22 + pad + v * (W - 22 - 2 * pad), Y = v => pad + (1 - v) * (H - 22 - 2 * pad);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the model's answers">`;
+  s += `<line x1="22" x2="${W}" y1="${H - 22}" y2="${H - 22}" stroke="var(--grid)"/><line x1="22" x2="22" y1="0" y2="${H - 22}" stroke="var(--grid)"/>
+    <text x="${(W + 22) / 2}" y="${H - 4}" text-anchor="middle" style="fill:var(--muted);font-size:12px">t-SNE dimension 1 (no units: only closeness matters) →</text>
+    <text transform="translate(14 ${(H - 22) / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--muted);font-size:12px">t-SNE dimension 2 (no units) →</text>`;
   pts.filter(ok).forEach(d => s += `<circle cx="${X(d.xy[0]).toFixed(1)}" cy="${Y(d.xy[1]).toFixed(1)}" r="1.8" fill="var(--base)"/>`);
   pts.filter(d => !ok(d)).forEach(d => s += `<circle cx="${X(d.xy[0]).toFixed(1)}" cy="${Y(d.xy[1]).toFixed(1)}" r="2.6" fill="var(--hi)"/>`);
   MD.notes.forEach((n, i) => {
@@ -280,7 +293,7 @@ $("lede").textContent = `We tested the galaxy classifier on ${VAL.length.toLocal
       <text x="${cx + rad * 0.72}" y="${cy - rad * 0.72 + 4}" text-anchor="middle" style="fill:var(--surface-1);font-size:12px;font-weight:600">${i + 1}</text>`;
   });
   $("m-map").innerHTML = s + "</svg>";
-  $("m-legend").innerHTML = `<span><i style="background:var(--base)"></i>correct</span><span><i style="background:var(--hi)"></i>mistake</span><span>Each dot is one galaxy. Galaxies close together got similar answers from the model.</span>`;
+  $("m-legend").innerHTML = `<span><i style="background:var(--base)"></i>correct</span><span><i style="background:var(--hi)"></i>mistake</span><span>Each dot is one validation galaxy, placed by t-SNE of the model's 5 class probabilities. Galaxies close together got similar answers from the model.</span>`;
   const nice = n => n.kind === "bridge" ? "Torn between " + n.label.replace(" ↔ ", " and ")
     : n.label.replace(" Irregular hidden among Spiral", " are irregular galaxies hidden among spirals");
   const nums = kind => MD.notes.map((n, i) => n.kind === kind ? i + 1 : null).filter(Boolean).join(", ");
@@ -292,7 +305,7 @@ $("lede").textContent = `We tested the galaxy classifier on ${VAL.length.toLocal
   const pairCount = {};
   unsure.forEach(d => { const o = d.p.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]); const k = [o[0][1], o[1][1]].sort().map(i => C5[i]).join(" / "); pairCount[k] = (pairCount[k] || 0) + 1; });
   const top = Object.entries(pairCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  bars("m-pairs", top.map(([k, n], i) => ({ label: k, v: n / unsure.length, hi: k.includes("Spiral") })), 0.3);
+  bars("m-pairs", top.map(([k, n], i) => ({ label: k, v: n / unsure.length, hi: k.includes("Spiral") })), 0.3, `Share of the ${unsure.length} unsure galaxies (top answer below 80%)`, "Top two classes");
   const wrong = pts.filter(d => !ok(d));
   $("m-say").innerHTML = `This map places every galaxy by the model's answer: galaxies close together got similar answers. Most of the map is made of <b>dense islands where the model is completely sure and almost never wrong</b>. The mistakes (orange) sit in two kinds of places: on <b>bridges between two islands</b>, where the model is torn between two classes (${nums("bridge")}), and in <b>groups hidden inside the Spiral island</b>, where the model is sure but about a quarter of the galaxies are actually irregular (${nums("hidden")}).`;
   $("m-note").innerHTML = `<b>What the map tells us.</b> When the model is unsure, it is almost never confused in general: in ${pct(share(unsure, d => top2(d) > 0.9))} of unsure cases, nearly all its doubt is between exactly <b>two</b> classes, and Spiral is part of most of these pairs. The bridges are genuinely in-between galaxies: on the Spiral ↔ Edge-on bridge, true spirals and true edge-on disks are equally flat, the volunteers themselves were split on “edge-on” (27%, against 0–5% elsewhere on the map), and the model's mistakes go both ways equally. These are tilted disks. In the hidden groups, the "irregular" galaxies look like the real spirals around them in colour, size and shape; too few of them have volunteer votes to say why the model is wrong there (7 mistakes, and for 5 of them the votes back the label). We rebuilt the map from three other random starting layouts: the same bridges and the hidden group came back, and crowdedness still made no difference, although the exact number of regions changed (38–46). Being in a sparse or crowded part of the map does <b>not</b> predict mistakes (${pct(MD.density.sparsest)} vs ${pct(MD.density.densest)} wrong): about half the mistakes (${pct(share(wrong, d => d.conf < 0.8))}) are unsure ones on bridges, the other half are confident ones inside islands.`;
@@ -312,7 +325,7 @@ $("lede").textContent = `We tested the galaxy classifier on ${VAL.length.toLocal
     ["Surroundings", "Surroundings removed around mergers · still Merger", share(mer, t => t.original === 4), share(mer, t => t.no_context === 4)],
     ["Distance", "Closest vs farthest galaxies (real images) · correct", share(z.slice(0, f5), ok), share(z.slice(-f5), ok)],
   ];
-  $("t6").innerHTML = `<div class="head">What we changed</div><div class="head">before</div><div class="head"></div><div class="head">after</div>` +
+  $("t6").innerHTML = `<div class="head">What we changed · answer counted</div><div class="head">before edit</div><div class="head"></div><div class="head">after edit</div>` +
     rows.map(([k, s, a, b]) => `<div class="what"><b>${k}</b><span>${s}</span></div><div class="v">${pct(a)}</div><div class="arr">→</div><div class="v">${pct(b)}</div>`).join("");
 }
 })();
