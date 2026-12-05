@@ -226,3 +226,6 @@ models/*
 # OS / Office junk
 .DS_Store
 ~$*
+
+# Phase II human-only: cached images and features (large)
+phase_2_human_only/results/*.np[yz]
