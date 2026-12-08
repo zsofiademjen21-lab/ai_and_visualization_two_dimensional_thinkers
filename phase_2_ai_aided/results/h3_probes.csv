@@ -1,0 +1,56 @@
+layer,class,recall,weighting
+model's own answer,Spiral,0.953076923076923,
+model's own answer,Elliptical,0.9522357723577236,
+model's own answer,Edge-on,0.9753086419753086,
+model's own answer,Irregular,0.5560975609756098,
+model's own answer,Merger,0.9097560975609756,
+stage1,Spiral,0.5623076923076923,balanced
+stage1,Elliptical,0.6158536585365854,balanced
+stage1,Edge-on,0.7006172839506173,balanced
+stage1,Irregular,0.4097560975609756,balanced
+stage1,Merger,0.4219512195121951,balanced
+stage1,Spiral,0.8192307692307692,unweighted
+stage1,Elliptical,0.7794715447154471,unweighted
+stage1,Edge-on,0.6527777777777778,unweighted
+stage1,Irregular,0.024390243902439025,unweighted
+stage1,Merger,0.1975609756097561,unweighted
+stage2,Spiral,0.7107692307692308,balanced
+stage2,Elliptical,0.7489837398373984,balanced
+stage2,Edge-on,0.875,balanced
+stage2,Irregular,0.4097560975609756,balanced
+stage2,Merger,0.6048780487804878,balanced
+stage2,Spiral,0.8715384615384615,unweighted
+stage2,Elliptical,0.8556910569105691,unweighted
+stage2,Edge-on,0.8827160493827161,unweighted
+stage2,Irregular,0.16585365853658537,unweighted
+stage2,Merger,0.45365853658536587,unweighted
+stage3,Spiral,0.8907692307692308,balanced
+stage3,Elliptical,0.9207317073170732,balanced
+stage3,Edge-on,0.9691358024691358,balanced
+stage3,Irregular,0.6,balanced
+stage3,Merger,0.926829268292683,balanced
+stage3,Spiral,0.9315384615384615,unweighted
+stage3,Elliptical,0.9390243902439024,unweighted
+stage3,Edge-on,0.9675925925925926,unweighted
+stage3,Irregular,0.4926829268292683,unweighted
+stage3,Merger,0.9097560975609756,unweighted
+stage4,Spiral,0.92,balanced
+stage4,Elliptical,0.9288617886178862,balanced
+stage4,Edge-on,0.9722222222222222,balanced
+stage4,Irregular,0.6390243902439025,balanced
+stage4,Merger,0.926829268292683,balanced
+stage4,Spiral,0.9392307692307692,unweighted
+stage4,Elliptical,0.9400406504065041,unweighted
+stage4,Edge-on,0.970679012345679,unweighted
+stage4,Irregular,0.5707317073170731,unweighted
+stage4,Merger,0.926829268292683,unweighted
+head,Spiral,0.9207692307692308,balanced
+head,Elliptical,0.9258130081300813,balanced
+head,Edge-on,0.9737654320987654,balanced
+head,Irregular,0.6439024390243903,balanced
+head,Merger,0.926829268292683,balanced
+head,Spiral,0.9384615384615385,unweighted
+head,Elliptical,0.9390243902439024,unweighted
+head,Edge-on,0.9722222222222222,unweighted
+head,Irregular,0.5756097560975609,unweighted
+head,Merger,0.926829268292683,unweighted
