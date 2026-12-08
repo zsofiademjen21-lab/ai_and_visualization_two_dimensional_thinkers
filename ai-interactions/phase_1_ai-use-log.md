@@ -434,6 +434,18 @@ Claude corrected the findings page, report, reflection, slides and figures.
 
 ---
 
+## 17. Making the takeaway figures readable on their own
+
+**Prompt:** I asked Claude to make sure the visualisations include the information needed to interpret them, such as appropriate scales, labels and legends.
+
+**What Claude found:** The seven takeaway pictures gave percentages without the number of galaxies behind them, and never said what orange and grey stand for.
+
+**What Claude did:** It changed the findings page so every bar shows its n, each chart has a colour legend ("irregular galaxies" vs "all other types", "pair includes Spiral" vs "pair without Spiral"), and the "What does not confuse the model" table gives n for each test. It then exported the seven takeaway pictures again.
+
+**What went wrong:** In the re-exported pictures, the longest n label ran into the card edge and the "n = number of galaxies" note overlapped a long axis title. Claude found both by looking at the pictures and moved them.
+
+---
+
 ## Which AI suggestions we accepted, changed or rejected
 
 | AI suggestion | Decision | Why |
