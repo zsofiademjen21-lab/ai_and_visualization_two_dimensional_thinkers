@@ -4,22 +4,22 @@
         {
             "first_name": "Zsófia",
             "last_name": "Demjén-Nagy",
-            "workload": 0.25
+            "workload": 0.33
         },
          {
             "first_name": "Livia",
             "last_name": "Koch",
-            "workload": 0.25
+            "workload": 0.33
         },
          {
             "first_name": "Daniel",
             "last_name": "Morgunov",
-            "workload": 0.25
+            "workload": 0.33
         },
          {
             "first_name": "Bence",
             "last_name": "Kovács",
-            "workload": 0.25
+            "workload": 0
         }
         
     ]
