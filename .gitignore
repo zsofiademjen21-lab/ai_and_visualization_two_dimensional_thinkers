@@ -228,7 +228,7 @@ models/*
 ~$*
 
 # Phase II human-only: cached images and features (large)
-phase_2_human_only/results/*.np[yz]
+phase_2_human_only/*/results/*.np[yz]
 
 # Phase II AI-aided: cached images, features and maps (large)
 phase_2_ai_aided/cache/
