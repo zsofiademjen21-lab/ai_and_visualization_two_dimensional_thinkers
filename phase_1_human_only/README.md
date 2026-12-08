@@ -98,7 +98,7 @@ tails.
 
 ```bash
 source venv/bin/activate
-jupyter notebook human_only/Phase1_Human_Only.ipynb
+jupyter notebook phase_1_human_only/Phase1_Human_Only.ipynb
 ```
 
 The notebook expects `data/Galaxy10_DECals.h5` and `models/zoobot_finetuned.ckpt` one folder above

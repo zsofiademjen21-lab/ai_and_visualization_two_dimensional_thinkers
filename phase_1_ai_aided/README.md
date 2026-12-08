@@ -16,7 +16,7 @@ This folder holds the AI-aided pair's Phase I work. We used two AI tools, each i
 - **`chatgpt/`**: 25 independent galaxy images (Wikimedia Commons, ESA/Hubble) and image-editing tests on one ESA/Hubble merger image (crop, background, apparent scale, image quality). ChatGPT designed and generated the edits, and we ran the model on them ourselves. Only the figures are stored here; the prompts and all result tables are in the AI-use log.
 - **`claude/`**: the full Galaxy10 DECals validation set, with code, results and interactive visualisations (Claude Code).
 
-The written Phase I section, covering both parts and comparing them, is [`report_phase1.md`](report_phase1.md). The AI-use log is in [`../ai-interactions/ai-use-log.md`](../ai-interactions/ai-use-log.md).
+The written Phase I section, covering both parts and comparing them, is [`report_phase1.md`](report_phase1.md). The AI-use log is in [`../ai-interactions/phase_1_ai-use-log.md`](../ai-interactions/phase_1_ai-use-log.md).
 
 **To see the results:**
 - ChatGPT part: the charts in [`chatgpt/figures/`](chatgpt/figures/) (confusion matrix on the 25 images, response to apparent scale, predicted class across all edits).
@@ -30,7 +30,7 @@ Install the packages and download the dataset as described in the [main README](
 
 ## Pipeline
 
-Run these in order from the `ai_aided/claude/` folder:
+Run these in order from the `phase_1_ai_aided/claude/` folder:
 
 | Step | Command |
 |---|---|

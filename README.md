@@ -13,17 +13,27 @@ Group project for the course *AI and Visualization*. We use visualisation to und
 | Zsófia Demjén-Nagy | k12413807 |
 | Livia Koch | k09956227 |
 | Daniel Morgunov | k12141900 |
-| Bence Kovács | K12245534 |
+| Bence Kovács | K12245534 | (dropped out)
 
-Zsófia and Livia form the AI-aided pair; Daniel and Bence form the human-only pair. Details are in [`team-info.json`](team-info.json) and [`workload.json`](workload.json).
+| Phase | AI-aided | Human-only |
+|---|---|---|
+| Phase I | Zsófia and Livia | Daniel |
+| Phase II | Daniel and Zsófia | Livia and Zsófia |
+
+Bence Kovács dropped out of the course. In Phase II, Zsófia worked in the human-only pair with Livia and also helped Daniel in the AI-aided pair. Details are in [`team-info.json`](team-info.json) and [`workload.json`](workload.json).
 
 ## Where to start
 
-- **Phase I report:** [`ai_aided/report_phase1.md`](ai_aided/report_phase1.md). It covers both AI-aided parts (ChatGPT and Claude Code) and compares them.
-- **Key takeaways page:** open [`ai_aided/claude/vis/findings.html`](ai_aided/claude/vis/findings.html) in a browser.
-- **Interactive explorer:** open [`ai_aided/claude/vis/explorer.html`](ai_aided/claude/vis/explorer.html) in a browser (confusion matrix, map of the model's answers, calibration, image gallery).
-- **Human-only pair's Phase I work:** [`human_only/README.md`](human_only/README.md), with all code and figures in [`human_only/Phase1_Human_Only.ipynb`](human_only/Phase1_Human_Only.ipynb).
+**Phase I (black-box)**
+- **Report (AI-aided pair):** [`phase_1_ai_aided/report_phase1.md`](phase_1_ai_aided/report_phase1.md). It covers both AI-aided parts (ChatGPT and Claude Code) and compares them.
+- **Key takeaways page:** open [`phase_1_ai_aided/claude/vis/findings.html`](phase_1_ai_aided/claude/vis/findings.html) in a browser.
+- **Interactive explorer:** open [`phase_1_ai_aided/claude/vis/explorer.html`](phase_1_ai_aided/claude/vis/explorer.html) in a browser (confusion matrix, map of the model's answers, calibration, image gallery).
+- **Human-only pair:** [`phase_1_human_only/README.md`](phase_1_human_only/README.md), with all code and figures in [`phase_1_human_only/Phase1_Human_Only.ipynb`](phase_1_human_only/Phase1_Human_Only.ipynb).
 - **AI reflection (midpoint):** [`ai_reflection_midpoint.md`](ai_reflection_midpoint.md).
+
+**Phase II (white-box)**
+- **AI-aided pair:** [`phase_2_ai_aided/report_phase2.md`](phase_2_ai_aided/report_phase2.md), with code, results and figures described in [its README](phase_2_ai_aided/README.md).
+- **Human-only pair:** [`phase_2_human_only/README.md`](phase_2_human_only/README.md), with one folder per hypothesis.
 
 The HTML pages are self-contained: they need no server and no downloads.
 
@@ -31,11 +41,13 @@ The HTML pages are self-contained: they need no server and no downloads.
 
 | Path | Contents |
 |---|---|
-| [`ai_aided/`](ai_aided/) | AI-aided pair's Phase I work and report (see [its README](ai_aided/README.md)) |
-| [`ai_aided/chatgpt/`](ai_aided/chatgpt/) | ChatGPT part: 25 independent galaxy images and image-editing tests on one image (figures only) |
-| [`ai_aided/claude/`](ai_aided/claude/) | Claude Code part: full Galaxy10 validation set, with code (`src/`), results (`results/`), interactive pages (`vis/`) and one chart per takeaway (`figures/`) |
-| [`human_only/`](human_only/) | Human-only pair's Phase I work: notebook, figures (`figures/`) and results (`results/`) |
-| [`ai-interactions/ai-use-log.md`](ai-interactions/ai-use-log.md) | AI-use log: prompts, AI answers and what we checked or changed |
+| [`phase_1_ai_aided/`](phase_1_ai_aided/) | AI-aided pair's Phase I work and report (see [its README](phase_1_ai_aided/README.md)) |
+| [`phase_1_ai_aided/chatgpt/`](phase_1_ai_aided/chatgpt/) | ChatGPT part: 25 independent galaxy images and image-editing tests on one image (figures only) |
+| [`phase_1_ai_aided/claude/`](phase_1_ai_aided/claude/) | Claude Code part: full Galaxy10 validation set, with code (`src/`), results (`results/`), interactive pages (`vis/`) and one chart per takeaway (`figures/`) |
+| [`phase_1_human_only/`](phase_1_human_only/) | Human-only pair's Phase I work: notebook, figures (`figures/`) and results (`results/`) |
+| [`phase_2_ai_aided/`](phase_2_ai_aided/) | AI-aided pair's Phase II work: code (`src/`), results (`results/`), figures (`figures/`) and report |
+| [`phase_2_human_only/`](phase_2_human_only/) | Human-only pair's Phase II work: one folder per hypothesis (H1, H2, H3), each with its notebook and figures |
+| [`ai-interactions/`](ai-interactions/) | AI-use logs for [Phase I](ai-interactions/phase_1_ai-use-log.md) and [Phase II](ai-interactions/phase_2_ai-use-log.md): prompts, AI answers and what we checked or changed |
 | [`ai_reflection_midpoint.md`](ai_reflection_midpoint.md) | Midpoint reflection on working with AI, including a comparison with the human-only pair |
 | `data/` | Shared dataset (gitignored, see below) |
 | `models/` | Shared model checkpoint, stored with Git LFS (see below) |
@@ -50,8 +62,10 @@ mkdir -p data
 curl -L -o data/Galaxy10_DECals.h5 https://zenodo.org/records/10845026/files/Galaxy10_DECals.h5
 ```
 
-If `models/zoobot_finetuned.ckpt` is missing, the AI-aided code downloads it from Hugging Face on the first run. For the AI-aided code the `zoobot` package is **not** needed: `ai_aided/claude/src/model.py` rebuilds the network with plain `timm` and loads the checkpoint with `weights_only=True`.
+If `models/zoobot_finetuned.ckpt` is missing, the AI-aided code downloads it from Hugging Face on the first run. For the AI-aided code the `zoobot` package is **not** needed: `phase_1_ai_aided/claude/src/model.py` rebuilds the network with plain `timm` and loads the checkpoint with `weights_only=True`.
 
-The full pipeline (inference, measurements, image-editing tests, data for the pages) is described step by step in [`ai_aided/README.md`](ai_aided/README.md#pipeline).
+The full pipeline (inference, measurements, image-editing tests, data for the pages) is described step by step in [`phase_1_ai_aided/README.md`](phase_1_ai_aided/README.md#pipeline).
 
-The human-only notebook loads the model with `zoobot` (`pip install zoobot[pytorch]`) and expects the same `data/` and `models/` folders; see [`human_only/README.md`](human_only/README.md#running-the-notebook).
+The Phase II AI-aided code also uses only `timm`; how to run it is in [`phase_2_ai_aided/README.md`](phase_2_ai_aided/README.md#running-it).
+
+The Phase I human-only notebook loads the model with `zoobot` (`pip install zoobot[pytorch]`) and expects the same `data/` and `models/` folders; see [`phase_1_human_only/README.md`](phase_1_human_only/README.md#running-the-notebook). The Phase II human-only notebooks are described in [`phase_2_human_only/README.md`](phase_2_human_only/README.md#running-the-notebooks).
