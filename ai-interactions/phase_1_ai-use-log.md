@@ -35,7 +35,7 @@ Then it asked me to upload a screenshot of the AstroVision results for one or tw
 **Prompt:**
 | Image | True Label | Prediction | Confidence | Merger Probability |
 |:------|:-----------|:-----------|-----------:|-------------------:|
-| <img src="../ai_aided/chatgpt/figures/merger%20galaxies/m001_heic1811a.jpg" width="100"><br>m001_heic1811a.jpg | Merger | Irregular galaxy | 97,40% | 0,04% |
+| <img src="../phase_1_ai_aided/chatgpt/figures/merger%20galaxies/m001_heic1811a.jpg" width="100"><br>m001_heic1811a.jpg | Merger | Irregular galaxy | 97,40% | 0,04% |
 	
 I uploaded the image. Also, I told ChatGPT to treat the model as a black box.
 	
@@ -47,12 +47,12 @@ It generated 6 images from the original image: center crop, grayscale, reduced r
 **my decision:** I agreed and uploaded the results:
 | Image | Predicted Class | Confidence | Merger Probability |
 |:------|:----------------|-----------:|-------------------:|
-| [<img src="../ai_aided/chatgpt/figures/black-box%20variants/00_original.jpg" width="100">](../ai_aided/chatgpt/figures/black-box%20variants/00_original.jpg)<br><sub>00_original.jpg</sub> | Irregular galaxy | 97,40% | 0,04% |
-| [<img src="../ai_aided/chatgpt/figures/black-box%20variants/01_center_crop_72pct.jpg" width="100">](../ai_aided/chatgpt/figures/black-box%20variants/01_center_crop_72pct.jpg)<br><sub>01_center_crop_72pct.jpg</sub> | Spiral galaxy | 50,99% | 3,95% |
-| [<img src="../ai_aided/chatgpt/figures/black-box%20variants/02_grayscale.jpg" width="100">](../ai_aided/chatgpt/figures/black-box%20variants/02_grayscale.jpg)<br><sub>02_grayscale.jpg</sub> | Irregular galaxy | 97,06% | 0,06% |
-| [<img src="../ai_aided/chatgpt/figures/black-box%20variants/03_downsampled_upscaled.jpg" width="100">](../ai_aided/chatgpt/figures/black-box%20variants/03_downsampled_upscaled.jpg)<br><sub>03_downsampled_upscaled.jpg</sub> | Irregular galaxy | 97,29% | 0,04% |
-| [<img src="../ai_aided/chatgpt/figures/black-box%20variants/04_lower_contrast.jpg" width="100">](../ai_aided/chatgpt/figures/black-box%20variants/04_lower_contrast.jpg)<br><sub>04_lower_contrast.jpg</sub> | Irregular galaxy | 98,10% | 0,05% |
-| [<img src="../ai_aided/chatgpt/figures/black-box%20variants/05_mild_blur.jpg" width="100">](../ai_aided/chatgpt/figures/black-box%20variants/05_mild_blur.jpg)<br><sub>05_mild_blur.jpg</sub> | Irregular galaxy | 97,27% | 0,04% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/black-box%20variants/00_original.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/black-box%20variants/00_original.jpg)<br><sub>00_original.jpg</sub> | Irregular galaxy | 97,40% | 0,04% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/black-box%20variants/01_center_crop_72pct.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/black-box%20variants/01_center_crop_72pct.jpg)<br><sub>01_center_crop_72pct.jpg</sub> | Spiral galaxy | 50,99% | 3,95% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/black-box%20variants/02_grayscale.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/black-box%20variants/02_grayscale.jpg)<br><sub>02_grayscale.jpg</sub> | Irregular galaxy | 97,06% | 0,06% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/black-box%20variants/03_downsampled_upscaled.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/black-box%20variants/03_downsampled_upscaled.jpg)<br><sub>03_downsampled_upscaled.jpg</sub> | Irregular galaxy | 97,29% | 0,04% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/black-box%20variants/04_lower_contrast.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/black-box%20variants/04_lower_contrast.jpg)<br><sub>04_lower_contrast.jpg</sub> | Irregular galaxy | 98,10% | 0,05% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/black-box%20variants/05_mild_blur.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/black-box%20variants/05_mild_blur.jpg)<br><sub>05_mild_blur.jpg</sub> | Irregular galaxy | 97,27% | 0,04% |
 	
 **ChatGPT:** Observations:
 
@@ -66,13 +66,13 @@ It suggested generating the next set of images directly from the original file, 
 **my decision:** I agreed, let ChatGPT create the images and uploaded the results from the model:
 | Image | Predicted Class | Confidence | Merger Probability |
 |:------|:----------------|-----------:|-------------------:|
-| [<img src="../ai_aided/chatgpt/figures/crop-scale%20tests/crop_55pct_resized_to_full.jpg" width="100">](../ai_aided/chatgpt/figures/crop-scale%20tests/crop_55pct_resized_to_full.jpg)<br><sub>crop_55pct_resized_to_full.jpg</sub> | Spiral galaxy | 88,01% | 8,68% |
-| [<img src="../ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_original_scale_black_canvas.jpg" width="100">](../ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_original_scale_black_canvas.jpg)<br><sub>crop_72pct_original_scale_black_canvas.jpg</sub> | Irregular galaxy | 80,03% | 0,31% |
-| [<img src="../ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_original_scale_gray_canvas.jpg" width="100">](../ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_original_scale_gray_canvas.jpg)<br><sub>crop_72pct_original_scale_gray_canvas.jpg</sub> | Spiral galaxy | 64,72% | 0,93% |
-| [<img src="../ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_resized_to_full.jpg" width="100">](../ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_resized_to_full.jpg)<br><sub>crop_72pct_resized_to_full.jpg</sub> | Spiral galaxy | 55,52% | 4,00% |
-| [<img src="../ai_aided/chatgpt/figures/crop-scale%20tests/crop_85pct_resized_to_full.jpg" width="100">](../ai_aided/chatgpt/figures/crop-scale%20tests/crop_85pct_resized_to_full.jpg)<br><sub>crop_85pct_resized_to_full.jpg</sub> | Irregular galaxy | 85,24% | 0,57% |
-| [<img src="../ai_aided/chatgpt/figures/crop-scale%20tests/original_reference.jpg" width="100">](../ai_aided/chatgpt/figures/crop-scale%20tests/original_reference.jpg)<br><sub>original_reference.jpg</sub> | Irregular galaxy | 97,40% | 0,04% |
-| [<img src="../ai_aided/chatgpt/figures/crop-scale%20tests/original_zoom_1.39x_centered.jpg" width="100">](../ai_aided/chatgpt/figures/crop-scale%20tests/original_zoom_1.39x_centered.jpg)<br><sub>original_zoom_1.39x_centered.jpg</sub> | Spiral galaxy | 56,48% | 3,88% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/crop_55pct_resized_to_full.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/crop_55pct_resized_to_full.jpg)<br><sub>crop_55pct_resized_to_full.jpg</sub> | Spiral galaxy | 88,01% | 8,68% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_original_scale_black_canvas.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_original_scale_black_canvas.jpg)<br><sub>crop_72pct_original_scale_black_canvas.jpg</sub> | Irregular galaxy | 80,03% | 0,31% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_original_scale_gray_canvas.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_original_scale_gray_canvas.jpg)<br><sub>crop_72pct_original_scale_gray_canvas.jpg</sub> | Spiral galaxy | 64,72% | 0,93% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_resized_to_full.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/crop_72pct_resized_to_full.jpg)<br><sub>crop_72pct_resized_to_full.jpg</sub> | Spiral galaxy | 55,52% | 4,00% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/crop_85pct_resized_to_full.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/crop_85pct_resized_to_full.jpg)<br><sub>crop_85pct_resized_to_full.jpg</sub> | Irregular galaxy | 85,24% | 0,57% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/original_reference.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/original_reference.jpg)<br><sub>original_reference.jpg</sub> | Irregular galaxy | 97,40% | 0,04% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/original_zoom_1.39x_centered.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/crop-scale%20tests/original_zoom_1.39x_centered.jpg)<br><sub>original_zoom_1.39x_centered.jpg</sub> | Spiral galaxy | 56,48% | 3,88% |
 
 **ChatGPT:** 
 Observations:
@@ -90,13 +90,13 @@ It suggested going deeper into the question by
 **my decision:** I agreed. I was curious. It generated the images, I uploaded the results:
 | Image | Predicted Class | Confidence | Merger Probability |
 |:------|:----------------|-----------:|-------------------:|
-| [<img src="../ai_aided/chatgpt/figures/background-sensitivity/reference_original.jpg" width="100">](../ai_aided/chatgpt/figures/background-sensitivity/reference_original.jpg)<br><sub>reference_original.jpg</sub> | Irregular galaxy | 97,40% | 0,04% |
-| [<img src="../ai_aided/chatgpt/figures/background-sensitivity/background_00_black.jpg" width="100">](../ai_aided/chatgpt/figures/background-sensitivity/background_00_black.jpg)<br><sub>background_00_black.jpg</sub> | Irregular galaxy | 80,03% | 0,31% |
-| [<img src="../ai_aided/chatgpt/figures/background-sensitivity/background_01_dark_gray_16.jpg" width="100">](../ai_aided/chatgpt/figures/background-sensitivity/background_01_dark_gray_16.jpg)<br><sub>background_01_dark_gray_16.jpg</sub> | Irregular galaxy | 79,68% | 0,26% |
-| [<img src="../ai_aided/chatgpt/figures/background-sensitivity/background_02_gray_32.jpg" width="100">](../ai_aided/chatgpt/figures/background-sensitivity/background_02_gray_32.jpg)<br><sub>background_02_gray_32.jpg</sub> | Spiral galaxy | 64,72% | 0,93% |
-| [<img src="../ai_aided/chatgpt/figures/background-sensitivity/background_03_gray_48.jpg" width="100">](../ai_aided/chatgpt/figures/background-sensitivity/background_03_gray_48.jpg)<br><sub>background_03_gray_48.jpg</sub> | Spiral galaxy | 80,10% | 1,80% |
-| [<img src="../ai_aided/chatgpt/figures/background-sensitivity/background_04_gray_64.jpg" width="100">](../ai_aided/chatgpt/figures/background-sensitivity/background_04_gray_64.jpg)<br><sub>background_04_gray_64.jpg</sub> | Spiral galaxy | 82,93% | 1,85% |
-| [<img src="../ai_aided/chatgpt/figures/background-sensitivity/background_05_mid_gray_96.jpg" width="100">](../ai_aided/chatgpt/figures/background-sensitivity/background_05_mid_gray_96.jpg)<br><sub>background_05_mid_gray_96.jpg</sub> | Spiral galaxy | 84,39% | 1,61% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/background-sensitivity/reference_original.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/background-sensitivity/reference_original.jpg)<br><sub>reference_original.jpg</sub> | Irregular galaxy | 97,40% | 0,04% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_00_black.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_00_black.jpg)<br><sub>background_00_black.jpg</sub> | Irregular galaxy | 80,03% | 0,31% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_01_dark_gray_16.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_01_dark_gray_16.jpg)<br><sub>background_01_dark_gray_16.jpg</sub> | Irregular galaxy | 79,68% | 0,26% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_02_gray_32.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_02_gray_32.jpg)<br><sub>background_02_gray_32.jpg</sub> | Spiral galaxy | 64,72% | 0,93% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_03_gray_48.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_03_gray_48.jpg)<br><sub>background_03_gray_48.jpg</sub> | Spiral galaxy | 80,10% | 1,80% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_04_gray_64.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_04_gray_64.jpg)<br><sub>background_04_gray_64.jpg</sub> | Spiral galaxy | 82,93% | 1,85% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_05_mid_gray_96.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/background-sensitivity/background_05_mid_gray_96.jpg)<br><sub>background_05_mid_gray_96.jpg</sub> | Spiral galaxy | 84,39% | 1,61% |
 	
 **ChatGPT:** 
 Observations:
@@ -113,14 +113,14 @@ It wanted to dive deeper into the background.
 **my decision:** let's change to the next experiment: apparent scale. ChatGPT cerated the images, I uploaded the results:
 | Image | Predicted Class | Confidence | Merger Probability |
 |:------|:----------------|-----------:|-------------------:|
-| [<img src="../ai_aided/chatgpt/figures/apparent-scale/original_reference.jpg" width="100">](../ai_aided/chatgpt/figures/apparent-scale/original_reference.jpg)<br><sub>original_reference.jpg</sub> | Irregular galaxy | 97,40% | 0,04% |
-| [<img src="../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.60x.jpg" width="100">](../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.60x.jpg)<br><sub>apparent_scale_0.60x.jpg</sub> | Irregular galaxy | 97,61% | 0,04% |
-| [<img src="../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.75x.jpg" width="100">](../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.75x.jpg)<br><sub>apparent_scale_0.75x.jpg</sub> | Irregular galaxy | 89,92% | 0,27% |
-| [<img src="../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.90x.jpg" width="100">](../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.90x.jpg)<br><sub>apparent_scale_0.90x.jpg</sub> | Irregular galaxy | 53,34% | 1,38% |
-| [<img src="../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.00x.jpg" width="100">](../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.00x.jpg)<br><sub>apparent_scale_1.00x.jpg</sub> | Spiral galaxy | 55,52% | 4,00% |
-| [<img src="../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.15x.jpg" width="100">](../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.15x.jpg)<br><sub>apparent_scale_1.15x.jpg</sub> | Spiral galaxy | 79,12% | 9,26% |
-| [<img src="../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.30x.jpg" width="100">](../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.30x.jpg)<br><sub>apparent_scale_1.30x.jpg</sub> | Spiral galaxy | 86,80% | 9,45% |
-| [<img src="../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.45x.jpg" width="100">](../ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.45x.jpg)<br><sub>apparent_scale_1.45x.jpg</sub> | Spiral galaxy | 80,32% | 17,82% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/apparent-scale/original_reference.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/apparent-scale/original_reference.jpg)<br><sub>original_reference.jpg</sub> | Irregular galaxy | 97,40% | 0,04% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.60x.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.60x.jpg)<br><sub>apparent_scale_0.60x.jpg</sub> | Irregular galaxy | 97,61% | 0,04% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.75x.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.75x.jpg)<br><sub>apparent_scale_0.75x.jpg</sub> | Irregular galaxy | 89,92% | 0,27% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.90x.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_0.90x.jpg)<br><sub>apparent_scale_0.90x.jpg</sub> | Irregular galaxy | 53,34% | 1,38% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.00x.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.00x.jpg)<br><sub>apparent_scale_1.00x.jpg</sub> | Spiral galaxy | 55,52% | 4,00% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.15x.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.15x.jpg)<br><sub>apparent_scale_1.15x.jpg</sub> | Spiral galaxy | 79,12% | 9,26% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.30x.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.30x.jpg)<br><sub>apparent_scale_1.30x.jpg</sub> | Spiral galaxy | 86,80% | 9,45% |
+| [<img src="../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.45x.jpg" width="100">](../phase_1_ai_aided/chatgpt/figures/apparent-scale/apparent_scale_1.45x.jpg)<br><sub>apparent_scale_1.45x.jpg</sub> | Spiral galaxy | 80,32% | 17,82% |
 	
 **ChatGPT:** 
 Observations:
@@ -175,7 +175,7 @@ The experiments do not identify the exact internal mechanism. Background sensiti
 
 **Prompt:** "can you help with the visualization?"
 
-**What Claude did:** It built one interactive page (`ai_aided/vis/explorer.html`) with linked views:
+**What Claude did:** It built one interactive page (`phase_1_ai_aided/claude/vis/explorer.html`) with linked views:
 - a confusion matrix (5 or 10 classes)
 - recall bars
 - a 2D map of the galaxies
@@ -230,7 +230,7 @@ This follows from the suggestion in 3.
 
 **Prompt:** "can you visualize your findings?"
 
-**What Claude did:** It made `ai_aided/vis/findings.html`. Each finding gets one chart and real example galaxies, and all numbers are calculated from the data.
+**What Claude did:** It made `phase_1_ai_aided/claude/vis/findings.html`. Each finding gets one chart and real example galaxies, and all numbers are calculated from the data.
 
 **What went wrong:** When checking the page against the data, two of Claude's own sentences were wrong:
 - It called Disturbed the "third-rarest" class, but it's the second-rarest.
@@ -262,7 +262,7 @@ Both were corrected.
 
 **What Claude did:**
 - It checked colour, distance and neighbours in the data.
-- It found that red Irregulars are called Elliptical much more often than blue ones. Size, colour and distance are all mixed together in real data, though, so it suggested a test: edit the images directly. It made the galaxies redder or bluer, removed the colour, shrank them, or rotated them, and compared the predictions (`ai_aided/src/perturbation_test.py`, 705 validation galaxies).
+- It found that red Irregulars are called Elliptical much more often than blue ones. Size, colour and distance are all mixed together in real data, though, so it suggested a test: edit the images directly. It made the galaxies redder or bluer, removed the colour, shrank them, or rotated them, and compared the predictions (`phase_1_ai_aided/claude/src/perturbation_test.py`, 705 validation galaxies).
 - It looked through the 40 most confident mistakes.
 
 **Results:**
@@ -281,7 +281,7 @@ Both were corrected.
 
 **Prompt:** "Add them to the visualisations"
 
-**What Claude did:** It added the new findings to `ai_aided/vis/findings.html`, which now has 5 takeaways. The three findings from the image-editing test are marked "tested by editing images". Each one shows before/after pairs of the same galaxy with the model's answer. The label-noise point is shown as "still to check", because it is only Claude's first visual impression.
+**What Claude did:** It added the new findings to `phase_1_ai_aided/claude/vis/findings.html`, which now has 5 takeaways. The three findings from the image-editing test are marked "tested by editing images". Each one shows before/after pairs of the same galaxy with the model's answer. The label-noise point is shown as "still to check", because it is only Claude's first visual impression.
 
 **My decision:** Accepted. The before/after images make the experiment easy to understand without any statistics.
 
@@ -296,7 +296,7 @@ Both were corrected.
 2. Distance alone doesn't matter. Accuracy is 92–94% from the nearest to the farthest galaxies.
 3. Most mistakes are near misses. In 82% of them, the correct class is the model's second choice.
 
-Then it started a second image-editing test (`ai_aided/src/perturbation_test2.py`, 1,115 galaxies). It blurs the images, squashes round galaxies flat, removes the surroundings or adds a neighbour galaxy, and moves the galaxy off-centre.
+Then it started a second image-editing test (`phase_1_ai_aided/claude/src/perturbation_test2.py`, 1,115 galaxies). It blurs the images, squashes round galaxies flat, removes the surroundings or adds a neighbour galaxy, and moves the galaxy off-centre.
 
 **What went wrong:** In the preview, two of the edits looked artificial. The added neighbour had a visible square box around it, and the "remove surroundings" edit had a hard circle edge that also cut off large galaxies. The model could have reacted to these artefacts instead of the real change. Claude fixed both before running the test.
 
@@ -314,7 +314,7 @@ Then it started a second image-editing test (`ai_aided/src/perturbation_test2.py
 
 **Prompt:** "add this too to the visualisation"
 
-**What Claude did:** It reorganised `ai_aided/vis/findings.html` into 6 takeaways so the page stays simple:
+**What Claude did:** It reorganised `phase_1_ai_aided/claude/vis/findings.html` into 6 takeaways so the page stays simple:
 1. Disturbed galaxies are hard for the model.
 2. Losing detail makes galaxies look like ellipticals (shrink and blur tests, with before/after images).
 3. Small, harmless changes (rotate, move, blur) flip the answer for disturbed galaxies.
@@ -333,7 +333,7 @@ Then it started a second image-editing test (`ai_aided/src/perturbation_test2.py
 **Prompt:** Analyse the clusters on the map of the model's answers
 
 **What Claude did:** The explorer already had a 2D map of the model's answers, but its clusters had not been analysed yet. Claude:
-- found the regions on the map automatically (HDBSCAN, `ai_aided/src/build_map_data.py`);
+- found the regions on the map automatically (HDBSCAN, `phase_1_ai_aided/claude/src/build_map_data.py`);
 - compared the regions by error rate, true labels, confidence and image properties;
 - checked whether mistakes happen more in sparse or crowded parts of the map;
 - looked inside the error regions for sub-groups.
@@ -356,7 +356,7 @@ Then it started a second image-editing test (`ai_aided/src/perturbation_test2.py
 
 **Prompt:** "make the visualisations more understandable if it is possible"
 
-**What Claude did:** It rewrote the wording of the interactive explorer (`ai_aided/vis/explorer.html`) for readers without a machine-learning background:
+**What Claude did:** It rewrote the wording of the interactive explorer (`phase_1_ai_aided/claude/vis/explorer.html`) for readers without a machine-learning background:
 - a 3-step "how to use" guide at the top, and a link to the key takeaways;
 - plain names instead of jargon, for example "Confusion matrix" became "What the model answers for each true class", "Recall" became "How often each class is recognised", and "Calibration" became "Is the model as sure as it should be?";
 - one "Look for: ..." hint under each chart that says what to pay attention to;
@@ -373,10 +373,10 @@ Then it started a second image-editing test (`ai_aided/src/perturbation_test2.py
 **Prompts:** "Write the Phase I section of our report from the findings page and the log.", "Make a short slide deck of the 7 takeaways for the group meeting.", "Export each takeaway chart as a picture for the report." and "Show me the 40 most confident mistakes one by one so I can decide myself whether the label is wrong."
 
 **What Claude did:**
-- Exported each takeaway as a picture (`ai_aided/figures/`).
-- Wrote the report section (`ai_aided/report_phase1.md`), checking its numbers against the charts.
+- Exported each takeaway as a picture (`phase_1_ai_aided/claude/figures/`).
+- Wrote the report section (`phase_1_ai_aided/report_phase1.md`), checking its numbers against the charts.
 - Made a 12-slide deck for the group meeting, including a slide of questions for the human-only pair.
-- Built `ai_aided/vis/label_check.html`. It shows the 40 most confident mistakes one by one with large images, and has buttons for "label wrong / model wrong / unsure" and a CSV download. It deliberately doesn't show Claude's own earlier impression, so it doesn't bias our judgement.
+- Built `phase_1_ai_aided/claude/vis/label_check.html`. It shows the 40 most confident mistakes one by one with large images, and has buttons for "label wrong / model wrong / unsure" and a CSV download. It deliberately doesn't show Claude's own earlier impression, so it doesn't bias our judgement.
 
 **My decision:** Accepted the tool, but in the end I didn't use it to decide the labels myself (see 14).
 
@@ -388,7 +388,7 @@ Then it started a second image-editing test (`ai_aided/src/perturbation_test2.py
 
 **What Claude did:**
 - Suggested several options for when I can't judge a galaxy myself: "unsure" as valid data, letting all four of us judge and comparing, a deeper sky image, or the volunteers' own votes.
-- Downloaded the public Galaxy Zoo DECaLS vote catalogue (Walmsley et al. 2022) and matched it to our galaxies by sky position (`ai_aided/src/volunteer_votes.py`). Only 45% of Galaxy10 galaxies have public votes.
+- Downloaded the public Galaxy Zoo DECaLS vote catalogue (Walmsley et al. 2022) and matched it to our galaxies by sky position (`phase_1_ai_aided/claude/src/volunteer_votes.py`). Only 45% of Galaxy10 galaxies have public votes.
 - Turned the votes into a "support" score for each of our five classes and compared the support for the label with the support for the model's answer.
 - Added the votes to the label-check page, revealed only after I decide, with a count of how often I agree with the volunteers.
 

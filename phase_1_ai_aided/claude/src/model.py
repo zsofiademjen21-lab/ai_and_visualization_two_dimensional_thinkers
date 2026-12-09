@@ -13,7 +13,7 @@ import torch.nn as nn
 import timm
 from torchvision import transforms
 
-ROOT = Path(__file__).resolve().parents[1]          # ai_aided/claude/ (results, vis)
+ROOT = Path(__file__).resolve().parents[1]          # phase_1_ai_aided/claude/ (results, vis)
 REPO = Path(__file__).resolve().parents[3]          # repo root (shared data/, models/)
 CKPT_PATH = REPO / "models" / "zoobot_finetuned.ckpt"
 HF_REPO, HF_FILE = "zev-walker/astrovision-advanced", "zoobot_finetuned.ckpt"
