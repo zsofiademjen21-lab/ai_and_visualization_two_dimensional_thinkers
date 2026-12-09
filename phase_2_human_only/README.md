@@ -50,8 +50,10 @@ same galaxies and on three external images, and blurring of hand-drawn arm regio
 and one external image.
 
 **Result: no simple yes or no.** The model does not rely only on visible arms: many galaxies stay
-Spiral after the arms or other regions are blurred, and Grad-CAM is strongest near the centre. But
-for the Galaxy10 example, blurring larger (expanded) arm regions lowered the Spiral confidence a lot.
+Spiral after the arms or other regions are blurred, and Grad-CAM is strongest near the centre.
+Blurring the hand-drawn arm regions, also the expanded ones, never lowered the Spiral confidence
+(it stayed at 99.9% for the Galaxy10 example and above 98% for the external image), because the
+blurred arms are still visible.
 The samples are small (10 galaxies, 3 external images, 2 arm tests).
 
 ## Folder contents

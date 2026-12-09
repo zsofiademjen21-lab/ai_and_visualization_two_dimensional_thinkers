@@ -90,17 +90,18 @@ The selected regions were then expanded to cover a larger area.
 
 -   For the external high-resolution image, blurring one or both
     selected arms had only a small effect on Spiral confidence.
--   For the Galaxy10_DECals image, blurring the original, relatively
-    small polygons (approximately 3.1% of the image) had little effect
-    on the prediction.
--   After expanding the selected regions to approximately 5.4% of the
-    image, Spiral confidence decreased substantially for the
-    Galaxy10_DECals example.
+-   For the Galaxy10_DECals image (galaxy 8045), blurring the original,
+    relatively small polygons (1.2% of the image for one arm, 1.8% for
+    both arms) did not lower the prediction. Spiral confidence stayed at
+    99.9% (99.92% before, 99.94% after).
+-   After expanding the selected regions (3.1% of the image for one arm,
+    5.4% for both arms), Spiral confidence still stayed at 99.9%
+    (99.94% after blurring).
 
-The different responses indicate that the effect depends on the
-individual galaxy and on the size and location of the blurred region.
-The expanded masks may also cover inter-arm regions and other visual
-details, not just the spiral arms themselves.
+In both images the blurred arms are still visible, and the model keeps
+the answer Spiral with very high confidence. The expanded masks may also
+cover inter-arm regions and other visual details, not just the spiral
+arms themselves.
 
 ## 5. Overall conclusion
 
@@ -110,9 +111,10 @@ visible spiral arms to classify a galaxy as Spiral.** Several galaxies
 retain very high Spiral confidence after the arms or other regions have
 been blurred.
 
-However, the results also show that arm-region blurring can
-substantially reduce Spiral confidence for some Galaxy10_DECals
-examples, particularly when the masked area is expanded.
+Blurring the arm regions, even the expanded ones, did not lower the
+Spiral confidence in any of the tested images. Blurring softens the arms
+but leaves them visible, so these tests cannot show whether the model
+would still say Spiral if the arms were fully gone.
 Regional-blurring experiments further suggest that the central part of
 the image can influence the prediction more strongly than the outer
 annulus in some cases.
