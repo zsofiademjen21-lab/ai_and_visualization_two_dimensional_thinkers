@@ -84,6 +84,6 @@ If `models/zoobot_finetuned.ckpt` is missing, the AI-aided code downloads it fro
 
 The full pipeline (inference, measurements, image-editing tests, data for the pages) is described step by step in [`phase_1_ai_aided/README.md`](phase_1_ai_aided/README.md#pipeline).
 
-The Phase II AI-aided code also uses only `timm`; how to run it is in [`phase_2_ai_aided/README.md`](phase_2_ai_aided/README.md#running-it).
+The Phase II AI-aided code also uses only `timm`. How to run it is in [`phase_2_ai_aided/README.md`](phase_2_ai_aided/README.md#running-it).
 
-The Phase I human-only notebook loads the model with `zoobot` (`pip install zoobot[pytorch]`) and expects the same `data/` and `models/` folders; see [`phase_1_human_only/README.md`](phase_1_human_only/README.md#running-the-notebook). The Phase II human-only notebooks are described in [`phase_2_human_only/README.md`](phase_2_human_only/README.md#running-the-notebooks).
+The Phase I human-only notebook loads the model with `zoobot` (`pip install zoobot[pytorch]`) and expects the same `data/` and `models/` folders. See [`phase_1_human_only/README.md`](phase_1_human_only/README.md#running-the-notebook). The Phase II human-only notebooks are described in [`phase_2_human_only/README.md`](phase_2_human_only/README.md#running-the-notebooks).
