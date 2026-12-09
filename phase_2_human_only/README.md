@@ -86,6 +86,5 @@ not in git.
 
 **H3** loads the model with `zoobot` and also needs `opencv-python`, `seaborn` and `ipympl`
 (`pip install "zoobot[pytorch]" opencv-python seaborn ipympl`). It reads `data/Galaxy10_DECals.h5`
-and `models/zoobot_finetuned.ckpt` relative to the notebook, so these two paths have to point to the
-repository root when it is run from this folder. The arm regions are drawn by hand in an
+and `models/zoobot_finetuned.ckpt` from the repository root (`../../`), like H1 and H2. The arm regions are drawn by hand in an
 interactive plot, so this part cannot be re-run without drawing them again.

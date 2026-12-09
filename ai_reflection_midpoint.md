@@ -1,5 +1,3 @@
-Phase I.
-
 # AI Reflection: Midpoint
 
 AI-aided pair: 

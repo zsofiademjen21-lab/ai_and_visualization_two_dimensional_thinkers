@@ -59,25 +59,25 @@ We compare the 85 irregulars the model calls Spiral (49) or Elliptical (36) with
 
 ## Hypothesis 2: The arms matter, but for about half of the spirals the flat disc is enough
 
-**The edit.** Each galaxy is blended towards a smooth copy of itself: the median brightness and colour along ellipses that follow its own shape. The copy keeps size, light profile, axis ratio, orientation and colour, and removes only what is not symmetric: arms, bars, clumps. We checked the edited images by eye, including the flattest galaxies (section 5).
+**The edit.** Each galaxy is blended towards a smooth copy of itself: the median brightness and colour along ellipses that follow its own shape. The copy keeps size, light profile, axis ratio, orientation and colour, and removes only what is not symmetric: arms, bars, clumps. We checked the edited images by eye, including the flattest galaxies and galaxies with close neighbours (section 5).
 
 ![Arm removal](figures/h2_arm_removal.png)
 
-- With the arms fully removed, only **53%** of 300 correctly classified spirals are still called Spiral. Almost all of the rest become Elliptical (131 of 141, with 6 Edge-on, 3 Irregular, 1 Merger). Loose spirals lose the answer most often (44% kept), tight and barred spirals less (57–58%).
-- **Control:** 150 ellipticals with the same edit stay Elliptical (96%). The edit itself does not push galaxies towards Elliptical.
+- With the arms fully removed, only **51%** of 300 correctly classified spirals are still called Spiral. Almost all of the rest become Elliptical (138 of 148, with 6 Edge-on, 3 Irregular, 1 Merger). Loose spirals lose the answer most often (43% kept), then tight spirals (51%) and barred spirals (58%).
+- **Control:** 150 ellipticals with the same edit stay Elliptical (97%). The edit itself does not push galaxies towards Elliptical.
 
 ![What else says Spiral](figures/h2_what_else_says_spiral.png)
 
 **What keeps the other half "Spiral"?** We changed one more thing at a time:
 - Turning the original grey changes almost nothing (97% Spiral). Colour alone is not used much while the arms are there.
-- Without arms, grey lowers the share from 53% to 38%: colour helps a little once the arms are gone.
+- Without arms, grey lowers the share from 51% to 34%: colour helps a little once the arms are gone.
 - Without arms and made round (same area and light profile, colour kept), only **12%** are still called Spiral. The **flat disc shape** is the main cue left.
 
 ![Feature paths](figures/h2_feature_paths.png)
 
-**Inside the model.** On the axis from the Spiral centre (0) to the Elliptical centre (1) of the final features, every one of the 300 spirals moves towards Elliptical as the arms fade, by a median of 0.47. Those that flip end at 0.71, those that stay Spiral at 0.31 (`results/h2_feature_axis.csv`). So even when the answer does not change, the model's representation does.
+**Inside the model.** On the axis from the Spiral centre (0) to the Elliptical centre (1) of the final features, every one of the 300 spirals moves towards Elliptical as the arms fade, by a median of 0.50. Those that flip end at 0.72, those that stay Spiral at 0.33 (`results/h2_feature_axis.csv`). So even when the answer does not change, the model's representation does.
 
-**Attribution does not show this.** Grad-CAM at stage 2 (8 px cells) gives arm pixels and the gaps between arms at the same radius the same attention (density 0.97 vs 1.00). The edit proves that the arms matter, but the attribution map cannot see them. Attribution maps alone would have led to the wrong conclusion here.
+**Attribution does not show this.** Grad-CAM at stage 2 (8 px cells) gives arm pixels and the gaps between arms at the same radius the same attention (density 0.98 vs 1.00). The edit proves that the arms matter, but the attribution map cannot see them. Attribution maps alone would have led to the wrong conclusion here.
 
 **Answer to Hypothesis 2.** Yes, the model uses the arms: removing them flips about half of the spirals. For the other half, a flat disc is enough to say Spiral. This explains the Phase I finding that blurred or shrunk spirals become Elliptical: both edits remove the arms.
 
@@ -103,13 +103,13 @@ We compare the 85 irregulars the model calls Spiral (49) or Elliptical (36) with
 | | Question | Answer |
 |---|---|---|
 | Hypothesis 1 | core and colour, or tidal tails? | not mainly the tails (outskirts below their fair share in every group, both methods). For Spiral answers colour supports the wrong answer (the core's role is shown by Grad-CAM only), for Elliptical answers colour plays no role |
-| Hypothesis 2 | does it need the arms to say Spiral? | partly: without arms 53% are still Spiral, then mainly the flat disc decides, colour helps a little |
+| Hypothesis 2 | does it need the arms to say Spiral? | partly: without arms 51% are still Spiral, then mainly the flat disc decides, colour helps a little |
 | Hypothesis 3 | are irregulars their own group? | no: silhouette −0.05, probe recall 64% vs 92–97%. Position follows spiral/smooth votes, not disturbance votes |
 
 # 5. Confidence and limitations
 
 - **Edits can create images the model never saw.** Every edit has a control: ellipticals for the arm removal, the grey and round versions for the follow-up. We only interpret differences to the controls.
-- **The arm-removal edit.** A first version made flat galaxies too round (the shape measurement was pulled towards round by sky noise and stars). This made the arm effect look larger (44% instead of 53% still Spiral). We found it by looking at the flattest galaxies, fixed it and re-ran everything. Remaining artefacts: a faint ghost of a bright neighbour inside the galaxy's window, and outer arm ends left outside the window of the round copy (which can only make "round" look more like Spiral, so the 12% is an upper bound).
+- **The arm-removal edit.** A first version made flat galaxies too round (the shape measurement was pulled towards round by sky noise and stars). This made the arm effect look larger (44% instead of 51% still Spiral). We found it by looking at the flattest galaxies, fixed it and re-ran everything. A second check found that a close neighbour or bright star could be measured as part of the galaxy, which turned about 1 in 10 edits into a long streak (for example, a round elliptical became a thin disc). The shape is now measured only from the light of the central galaxy, and everything was re-run again. This changed the main result only slightly (53% → 51%, see `figures/check_neighbour_fix.png`). Remaining artefacts: a faint ghost of a bright neighbour inside the galaxy's window, and outer arm ends left outside the window of the round copy (which can only make "round" look more like Spiral, so the 12% is an upper bound).
 - **Attribution methods.** Grad-CAM is coarse (16 px cells at stage 3, 8 px at stage 2), so thin tails and arms are smaller than one cell. On this model it also often highlights empty sky (section 3, Hypothesis 1), so we state positions only where Integrated Gradients agrees, and mark Grad-CAM-only results. Integrated Gradients is fine but gives more credit to bright pixels, because it scales with the difference to the baseline. With a blurred baseline the outskirts get 2–3 times more credit, though still below fair share. In the deletion test Integrated Gradients was clearly more faithful than Grad-CAM. We therefore never base a position claim on one method alone.
 - **Sample sizes.** 205 Irregular galaxies, of which 91 are missed. 86 irregulars have votes. Several tests are run without correcting for multiple comparisons. The main results have p-values far below any correction (for example 2e-9), but the smaller effects should be read as trends.
 - **Probes measure linear information.** A non-linear probe might find more, but the model's own last layer is linear too.

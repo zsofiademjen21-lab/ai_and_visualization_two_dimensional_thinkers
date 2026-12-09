@@ -161,12 +161,25 @@ def galaxy_shape(image, r50, iterations=4):
     Only pixels more than 3 sigma above the sky are used, inside an elliptical window that is
     refined a few times. A plain circular window lets sky noise and stars pull q towards 1
     (flat galaxies would come out too round).
+
+    Neighbouring galaxies and stars are left out: sources are found at a high level, where touching
+    objects are still separate, and every pixel belongs to the nearest one. Only the pixels of the
+    central source are used. Without this, a close neighbour turned the galaxy into a long streak.
     """
+    from scipy import ndimage
     x = np.asarray(image, np.float32)
     lum = (x - sky_colour(image).astype(np.float32)).mean(2)
     border = np.concatenate([lum[:10].ravel(), lum[-10:].ravel(), lum[:, :10].ravel(), lum[:, -10:].ravel()])
     sigma = 1.4826 * np.median(np.abs(border - np.median(border)))
-    w_all = np.where(lum > 3 * sigma, lum, 0)
+    smoothed = ndimage.gaussian_filter(lum, 1.0)
+    seeds, n = ndimage.label(smoothed > max(5 * sigma, 0.15 * smoothed[120:136, 120:136].max()))
+    central = seeds[120:136, 120:136]
+    central = central[central > 0]
+    own = np.ones_like(lum, bool)
+    if central.size and n > 1:
+        _, (iy, ix) = ndimage.distance_transform_edt(seeds == 0, return_indices=True)
+        own = seeds[iy, ix] == np.bincount(central).argmax()
+    w_all = np.where((lum > 3 * sigma) & own, lum, 0)
     q, major = 1.0, np.array([1.0, 0.0])
     for _ in range(iterations):
         window = elliptical_radius(q, major) < 2.5 * r50 / np.sqrt(q)     # same area as a circle of 2.5 r50

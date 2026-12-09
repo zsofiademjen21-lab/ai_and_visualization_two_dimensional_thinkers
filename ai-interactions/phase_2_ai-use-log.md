@@ -95,7 +95,7 @@ Each entry says what we asked or what Claude did, what went wrong (if anything),
 
 **What we learned:** Check edited images for the hardest cases (here very flat galaxies), not just a few random ones. Our first check used random spirals and missed this.
 
-**Result after the fix:**
+**Result after the fix (updated in section 11):**
 - With the arms removed, 53% of spirals are still called Spiral (the first, wrong run said 44%). Tight and barred spirals keep the answer more often (57–58%) than loose spirals (44%). Ellipticals with the same edit stay Elliptical (96%).
 - One change at a time: original + grey 97% Spiral, no arms 53%, no arms + grey 38%, no arms + round 12%.
 - So the model uses the arms. Without them, the flat disc shape is the main thing left. Colour helps a little, but only when the arms are gone.
@@ -135,6 +135,23 @@ Each entry says what we asked or what Claude did, what went wrong (if anything),
 
 ---
 
+## 11. A second bug in the edit: close neighbours
+
+**What we noticed:** Looking at the follow-up check picture again (`phase_2_ai_aided/figures/check_follow_up_before_fix.png`), one galaxy did not look right. The original was fairly round, but without arms it became a thin streak.
+
+**What Claude did:** It checked all 450 edited galaxies and showed us the worst ones. When a neighbouring galaxy or a bright star sits close by, the shape measurement treats both as one object. The smooth copy then becomes a long streak that joins them. This affected about 1 in 10 edits (48 of 450). In the worst case, a round elliptical became a thin disc, and the model then called it Edge-on.
+
+**What changed:** The shape is now measured only from the light of the central galaxy. Neighbours are split off first. We compared the old and new edits side by side for 16 of the affected galaxies (`phase_2_ai_aided/figures/check_neighbour_fix.png`). The new edit looked right in 15 of them, and one was hard to judge. The new shapes agree less with the Phase I axis ratio (correlation 0.67 instead of 0.75). The galaxies that cause this are the ones we checked by eye, so the Phase I measurement is thrown off by neighbours too. The spiral-arms test, the follow-up and the figures were run again. The old results are kept in `cache/before_neighbour_fix/`.
+
+**Result after the second fix:**
+- With the arms removed, 51% of spirals are still called Spiral (before this fix: 53%). Barred spirals keep the answer most often (58%), then tight (51%) and loose spirals (43%). Ellipticals with the same edit stay Elliptical (97%).
+- One change at a time: original + grey 97% Spiral, no arms 51%, no arms + grey 34%, no arms + round 12%.
+- The conclusions stay the same.
+
+**What we learned:** A fixed bug can hide another one. Looking again at the check pictures, not only at the summary numbers, found a problem that a single check had missed.
+
+---
+
 ## Which AI suggestions we accepted, changed or rejected
 
 **Accepted**
@@ -147,12 +164,13 @@ Each entry says what we asked or what Claude did, what went wrong (if anything),
 - The own-group analysis (probes, silhouette, t-SNE, votes) as suggested (section 9).
 
 **Changed**
-- The arm-removal edit, twice. Sky noise was added because the smooth copy looked too clean (section 6). The shape measurement was fixed after flat galaxies came out too round, and the spiral-arms test was run again (section 8).
+- The arm-removal edit, three times. Sky noise was added because the smooth copy looked too clean (section 6). The shape measurement was fixed after flat galaxies came out too round (section 8), and again after close neighbours were measured as part of the galaxy (section 11). Each time the spiral-arms test was run again.
 - The tidal-tails figure titles. They were written before looking at the maps and claimed too much. Now they say only what both methods agree on (section 10).
 - How we report the tidal-tails results. We only say where the model looks when both methods agree, and we mark results that come from Grad-CAM alone.
 
 **Rejected**
 - The first spiral-arms numbers (44% still Spiral). The edit made flat galaxies rounder, so the arms looked more important than they are (sections 7 and 8).
+- The edits where a close neighbour turned the galaxy into a streak (section 11).
 - Grad-CAM positions where Grad-CAM lit up empty sky and not the galaxy (section 10).
 - A strong "the evidence sits in the core" claim based only on Integrated Gradients, because that method favours bright pixels (sections 5 and 10).
 
@@ -162,4 +180,4 @@ Each entry says what we asked or what Claude did, what went wrong (if anything),
 - **From maps to edits.** For the spiral-arms hypothesis, Grad-CAM gave the arms and the gaps between them the same attention, but removing the arms changed the answer for about half of the spirals. After that, when they disagreed, we trusted edits with controls more than attribution maps.
 - **A new question inside the spiral-arms hypothesis.** Half of the spirals stayed Spiral without arms, which led to the follow-up test (grey, round). It showed that the flat disc is the main cue left, which we had not planned to test.
 - **The own-group hypothesis: the model does not ignore the information, it mostly does not have it.** The linear probes showed that the information needed to recognise irregulars is mostly missing from the features. A better last layer would not fix this.
-- **Our own role.** The most important corrections came from looking at images and maps: the too-round edit, the empty-sky Grad-CAM maps and the titles that claimed too much. The AI planned and ran the analysis quickly, but these checks decided what we could claim.
+- **Our own role.** The most important corrections came from looking at images and maps: the too-round edit, the streaks caused by close neighbours, the empty-sky Grad-CAM maps and the titles that claimed too much. The AI planned and ran the analysis quickly, but these checks decided what we could claim.
