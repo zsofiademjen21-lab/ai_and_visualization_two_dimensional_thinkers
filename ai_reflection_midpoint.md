@@ -53,7 +53,7 @@ Checking is quicker than building, but it is real work. It only works if you kno
 
 ## What the human-only pair did
 
-Daniel worked in one Jupyter notebook ([phase_1_human_only/](phase_1_human_only/README.md)). He rebuilt the same validation split and also got 92.9%. Their analysis used only real images and model outputs:
+Daniel Morgunov worked in one Jupyter notebook ([phase_1_human_only/](phase_1_human_only/README.md)). He rebuilt the same validation split and also got 92.9%. Their analysis used only real images and model outputs:
 - accuracy per class, a confusion matrix and the 10 original subtypes;
 - confidence of correct vs wrong predictions, per class;
 - accuracy against four simple image properties (distance, size, core brightness, redness);

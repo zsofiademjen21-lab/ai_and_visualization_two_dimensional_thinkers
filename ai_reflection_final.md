@@ -5,7 +5,7 @@
 | I  | Zsófia Demjén-Nagy (k12413807), Livia Koch (k09956227) | Daniel Morgunov (k12141900) |
 | II | Daniel Morgunov (k12141900) | Livia Koch (k09956227), Zsófia Demjén-Nagy (k12413807) |
 
-In Phase II, Daniel did the AI-aided part, and Zsófia worked in the human-only pair with Livia. Zsófia and Livia did the summary files, the presentation slides and the videos. Daniel did the AI-aided analysis on his own, so the two pairs' analyses were done by different people.
+In Phase II, Daniel Morgunov did the AI-aided part, and Zsófia Demjén-Nagy worked in the human-only pair with Livia Koch. Zsófia Demjén-Nagy and Livia Koch did the summary files, the presentation slides and the videos. Daniel Morgunov did the AI-aided analysis on his own, so the two pairs' analyses were done by different people.
 
 Tools: Claude Code (both phases), ChatGPT (Phase I).
 Full records: [Phase I AI-use log](ai-interactions/phase_1_ai-use-log.md), [Phase II AI-use log](ai-interactions/phase_2_ai-use-log.md), [midpoint reflection](ai_reflection_midpoint.md).

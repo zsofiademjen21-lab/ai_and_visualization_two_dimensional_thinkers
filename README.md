@@ -34,7 +34,7 @@ The model was trained on a random 80/20 split. We rebuilt the same split (seed 4
 | Phase I | Zsófia Demjén-Nagy and Livia Koch | Daniel Morgunov |
 | Phase II | Daniel Morgunov | Livia Koch and Zsófia Demjén-Nagy |
 
-Bence Kovács dropped out of the course. In Phase II, Daniel Morgunov did the AI-aided part, and Zsófia Demjén-Nagy worked in the human-only pair with Livia Koch. As Daniel had to work alone, both in the human-only part of Phase I and in the AI-aided part of Phase II, we wanted to even out the workload. So Zsófia and Livia did the summary files, the presentation slides and the videos. Daniel still did the AI-aided analysis on his own, so the two pairs' analyses were done by different people. With this, all three of us contributed about equally, and the workload is split evenly. Choosing the model and dataset, the Phase II questions, comparing the two pairs' results and the AI reflections were done together. Details are in [`team-info.json`](team-info.json) and [`workload.json`](workload.json).
+Bence Kovács dropped out of the course. In Phase II, Daniel Morgunov did the AI-aided part, and Zsófia Demjén-Nagy worked in the human-only pair with Livia Koch. As Daniel Morgunov had to work alone, both in the human-only part of Phase I and in the AI-aided part of Phase II, we wanted to even out the workload. So Zsófia Demjén-Nagy and Livia Koch did the summary files, the presentation slides and the videos. Daniel Morgunov still did the AI-aided analysis on his own, so the two pairs' analyses were done by different people. With this, all three of us contributed about equally, and the workload is split evenly. Choosing the model and dataset, the Phase II questions, comparing the two pairs' results and the AI reflections were done together. Details are in [`team-info.json`](team-info.json) and [`workload.json`](workload.json).
 
 ## Where to start
 
@@ -65,7 +65,7 @@ The HTML pages are self-contained: they need no server and no downloads.
 | [`phase_2_human_only/`](phase_2_human_only/) | Human-only pair's Phase II work: one folder per hypothesis (H1, H2, H3), each with its notebook and figures |
 | [`ai-interactions/`](ai-interactions/) | AI-use logs for [Phase I](ai-interactions/phase_1_ai-use-log.md) and [Phase II](ai-interactions/phase_2_ai-use-log.md): prompts, AI answers and what we checked or changed |
 | [`ai_reflection_midpoint.md`](ai_reflection_midpoint.md) | Midpoint reflection on working with AI, including a comparison with the human-only pair |
-| [`suppl.md`](suppl.md) | Supplementary visualisations and findings for the final presentation |
+| [`suppl.md`](suppl.md) | Supplementary visualisations and findings |
 | [`ai_reflection_final.md`](ai_reflection_final.md) | Final reflection on working with AI over both phases, including a comparison with the Phase II human-only pair |
 | `data/` | Shared dataset (gitignored, see below) |
 | `models/` | Shared model checkpoint, stored with Git LFS (see below) |

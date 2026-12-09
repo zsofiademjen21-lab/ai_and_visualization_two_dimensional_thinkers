@@ -45,7 +45,7 @@ For every galaxy we look at the classes of its 10 most similar training images i
 ## H3: Does the model need spiral arms?
 
 Notebook: [`SpiralArms.ipynb`](H3_spiral_arms_needed_for_spiral/SpiralArms.ipynb). The full write-up
-is [`Phase2_Liv_TakeAways.md`](H3_spiral_arms_needed_for_spiral/Phase2_Liv_TakeAways.md).
+is [`takeaways_spiral_arms.md`](H3_spiral_arms_needed_for_spiral/takeaways_spiral_arms.md).
 
 Grad-CAM on 10 random spirals, blurring of selected regions (centre, outer ring, bar, bulge) on the
 same galaxies and on three external images, and blurring of hand-drawn arm regions on one Galaxy10
@@ -70,7 +70,7 @@ H2_own_group_or_label_problem/
     figures/   p2_fig2_neighbour_classes.png, p2_fig3_neighbour_examples.png, p2_fig4_same_class_neighbours.png
     results/   phase2_groups.csv
 H3_spiral_arms_needed_for_spiral/
-    SpiralArms.ipynb, Phase2_Liv_TakeAways.md
+    SpiralArms.ipynb, takeaways_spiral_arms.md
     figures/   h3_01 … h3_17 (exported from the notebook, in notebook order)
     data/      three external galaxy images (ESO and ESA/Hubble)
     gradcam_spirals.npz, gradcam_spirals2.npz   saved Grad-CAM maps
