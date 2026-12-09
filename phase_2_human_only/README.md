@@ -1,5 +1,7 @@
 # Phase II – Human-only pair: Why does AstroVision behave this way?
 
+**Human-only pair:** Livia Koch (k09956227), Zsófia Demjén-Nagy (k12413807)
+
 In Phase II we open the model and use its internal information (gradients, activations and
 features) to explain what we found in Phase I. Each hypothesis has its own folder with a notebook,
 its figures and its results.

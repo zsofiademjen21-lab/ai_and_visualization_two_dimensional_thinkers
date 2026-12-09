@@ -1,5 +1,7 @@
 # Phase I – Human-only pair: How does AstroVision behave?
 
+**Human-only pair:** Daniel Morgunov (k12141900)
+
 In this phase we treated AstroVision Advanced as a black box. We only looked at what goes in
 (a galaxy image) and what comes out (a probability for each of the five classes: Spiral,
 Elliptical, Edge-on, Irregular and Merger), and tried to find out where the model does well,
