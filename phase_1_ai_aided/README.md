@@ -39,7 +39,7 @@ Run these in order from the `phase_1_ai_aided/claude/` folder:
 | 1. Inference on all 17,736 images | `python src/run_inference.py` |
 | 2. Measure input-image properties | `python src/input_properties.py` |
 | 3. Build the explorer data | `python src/build_explorer.py` |
-| 4. Image-editing tests (about 25 min) | `python src/perturbation_test.py`, `python src/perturbation_test2.py` |
+| 4. Image-editing tests | `python src/perturbation_test.py`, `python src/perturbation_test2.py` |
 | 5. Build the findings data | `python src/build_findings_data.py`, `python src/build_map_data.py` |
 | 6. Volunteer votes and label check (download the catalogues first, see the script) | `python src/volunteer_votes.py`, `python src/build_label_check.py` |
 

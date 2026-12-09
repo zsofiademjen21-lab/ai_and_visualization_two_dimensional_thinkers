@@ -6,7 +6,6 @@ Visualisations and findings that support the final presentation but did not fit 
 |---|---|---|
 | [S1](#s1-are-the-attribution-maps-faithful) | Do the attribution maps show what the model really uses? | We base the tidal-tails answer on Integrated Gradients. This shows that it is the more faithful method. |
 | [S2](#s2-does-the-tidal-tails-answer-depend-on-the-baseline) | Does the tidal-tails answer depend on the starting image of Integrated Gradients? | The sky baseline favours bright pixels. This shows that the conclusion holds with other baselines. |
-| [S3](#s3-checking-the-arm-removal-edit) | Does the arm-removal edit remove only the arms? | The spiral-arms answer rests on this edit. Looking at it found two bugs that changed the numbers. |
 
 ---
 
@@ -47,32 +46,4 @@ Visualisations and findings that support the final presentation but did not fit 
 
 ---
 
-## S3. Checking the arm-removal edit
-
-The spiral-arms answer rests on an edit that replaces each galaxy with a smooth copy of itself (the median brightness and colour along ellipses that follow its shape). The copy should keep size, shape, orientation and colour, and lose only the arms. We looked at the edited images three times, and each time found something.
-
-### First check: the edit looks right, but too clean
-
-![First check](phase_2_ai_aided/figures/check_arm_removal_first.png)
-
-Four spirals and one elliptical (bottom row, as a control), from the original (a=0) to no arms (a=1), with the removed structure (residual) and a zoom. The residuals show that the edit removes the arms and leaves the rest. The zoom showed that the smooth copy had no pixel noise. The model could react to that instead of the missing arms, so we added noise at the image's own sky level.
-
-### Second check: flat galaxies became too round
-
-![Follow-up check before the fix](phase_2_ai_aided/figures/check_follow_up_before_fix.png)
-
-The follow-up test (no arms + grey, no arms + round) needed the galaxies' shape. In the follow-up images, flat spirals came out rounder than the original. The shape was measured in a round window, so sky noise and stars pulled the axis ratio towards round. Rounder galaxies look more Elliptical, so the first run made the arms look more important than they are: **44%** still Spiral without arms. After the fix: 53%.
-
-### Third check: close neighbours turned galaxies into streaks
-
-![Neighbour fix](phase_2_ai_aided/figures/check_neighbour_fix.png)
-
-Row 2 of the second check still looked wrong. The galaxy is round, but without arms it became a thin streak. A scan of all 450 edited galaxies showed the cause: when a neighbouring galaxy or a bright star sits close by, the shape measurement treated both as one object. This affected about 1 in 10 edits (48 of 450). In the worst case (row 2 above), a round elliptical became a thin disc, and the model then called it Edge-on. The shape is now measured only from the light of the central galaxy, after splitting neighbours off. Left: original. Middle: before the fix. Right: after the fix.
-
-**Effect on the result:** 51% of spirals are still called Spiral without arms (53% before this fix). Removing the arms and also making the galaxy round leaves 12% in both versions. The conclusions did not change, but the numbers in the report are from the final version.
-
-**What this shows.** None of these bugs caused an error, and the numbers looked plausible every time. All three were found by looking at edited images, and the last two only by looking at the hardest cases (very flat galaxies, close neighbours).
-
----
-
-**Reproducing.** S1 and S2: `python src/h1_checks.py` (about 2.5 h, after the Hypothesis 1 run), then `python src/make_figures.py checks`, both from [`phase_2_ai_aided/`](phase_2_ai_aided/README.md). S3: the edit is in `phase_2_ai_aided/src/common.py`, and the spiral-arms results come from `src/h2_spiral_arms.py` and `src/h2b_without_arms.py`.
+**Reproducing.** S1 and S2: `python src/h1_checks.py` (after the Hypothesis 1 run), then `python src/make_figures.py checks`, both from [`phase_2_ai_aided/`](phase_2_ai_aided/README.md).

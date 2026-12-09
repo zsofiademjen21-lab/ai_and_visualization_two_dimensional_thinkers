@@ -49,7 +49,7 @@ Bence Kovács dropped out of the course. In Phase II, Daniel did the AI-aided pa
 - **AI-aided pair:** [`phase_2_ai_aided/report_phase2.md`](phase_2_ai_aided/report_phase2.md), with code, results and figures described in [its README](phase_2_ai_aided/README.md).
 - **Human-only pair:** [`phase_2_human_only/README.md`](phase_2_human_only/README.md), with one folder per hypothesis.
 - **AI reflection (whole project):** [`ai_reflection_final.md`](ai_reflection_final.md).
-- **Supplementary material:** [`suppl.md`](suppl.md), with robustness checks and edit checks that did not fit into the presentation.
+- **Supplementary material:** [`suppl.md`](suppl.md), with robustness checks of the attribution maps that did not fit into the presentation.
 
 The HTML pages are self-contained: they need no server and no downloads.
 

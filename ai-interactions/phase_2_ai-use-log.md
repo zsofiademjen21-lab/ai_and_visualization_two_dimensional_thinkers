@@ -120,7 +120,7 @@ Each entry says what I asked or what Claude did, what went wrong (if anything), 
 
 ## 10. Tidal-tails results (where the model looks), and Grad-CAM failing
 
-**What Claude did:** It made Grad-CAM maps for all 3,547 validation images and ran Integrated Gradients on 305 galaxies. It also ran Integrated Gradients from the grey version to the colour version of the 205 irregulars (about 2 hours in total).
+**What Claude did:** It made Grad-CAM maps for all 3,547 validation images and ran Integrated Gradients on 305 galaxies. It also ran Integrated Gradients from the grey version to the colour version of the 205 irregulars.
 
 **Result:**
 - Neither method shows the model relying mainly on the far outskirts, where tidal tails are. They get less than their fair share of the evidence in every group.
