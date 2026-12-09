@@ -139,9 +139,10 @@ def h2():
     fade = pd.read_csv(RESULTS / "h2_fade.csv")
     fade["kept"] = fade["predicted"] == fade["true"]
     fig, ax = plt.subplots(figsize=(7, 4.3))
-    series = [("Elliptical", None, COLOUR["Elliptical"], "-", "Ellipticals (control)")]
-    series += [("Spiral", s, COLOUR["Spiral"], ls, s.replace("Unbarred ", "").replace(" Spiral", " spirals").lower().capitalize())
-               for s, ls in [("Barred Spiral", "-"), ("Unbarred Tight Spiral", "--"), ("Unbarred Loose Spiral", ":")]]
+    series = [("Elliptical", None, COLOUR["Elliptical"], "-", "Ellipticals, same edit (control)")]
+    series += [("Spiral", s, COLOUR["Spiral"], ls, name)
+               for s, ls, name in [("Barred Spiral", "-", "Barred spirals"), ("Unbarred Tight Spiral", "--", "Tightly wound spirals"),
+                                   ("Unbarred Loose Spiral", ":", "Loosely wound spirals")]]
     ends = []
     for true, subtype, colour, ls, label in series:
         part = fade[(fade["true"] == true) & ((fade["subtype"] == subtype) if subtype else True)]
@@ -154,12 +155,12 @@ def h2():
     for y_label, text, colour, ls in ends:
         ax.plot([1.04, 1.12], [y_label, y_label], color=colour, ls=ls, lw=2, clip_on=False)
         ax.text(1.14, y_label, text, va="center", fontsize=9, color=INK)
-    ax.set_xticks(STRENGTHS, ["original", "25%", "50%", "75%", "arms\nremoved"])
-    ax.set_xlim(-0.05, 1.72)
+    ax.set_xticks(STRENGTHS, ["original", "25%", "50%", "75%", "100%"])
+    ax.set_xlim(-0.05, 2.15)
     ax.set_ylim(0, 1.05)
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
-    ax.set_ylabel("share still given their own class")
-    ax.set_xlabel("how much of the non-symmetric structure (arms, bars) is removed")
+    ax.set_ylabel("still called their own class")
+    ax.set_xlabel("share of the arms and bars faded out (100% = no arms left)")
     spiral_end = fade[(fade["true"] == "Spiral") & (fade["strength"] == 1)]["kept"].mean()
     ax.set_title(f"Without their arms, only {spiral_end:.0%} of spirals are still called Spiral", pad=22)
     subtitle(ax, "300 correctly classified validation spirals (100 per subtype) and 150 ellipticals with the same edit")
