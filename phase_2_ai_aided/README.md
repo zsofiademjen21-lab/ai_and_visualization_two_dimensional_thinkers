@@ -7,7 +7,7 @@ left open at the end of Phase I (last slide of the midpoint presentation):
 
 | | Question | Internal information | Techniques |
 |---|---|---|---|
-| Hypothesis 1 | On irregular galaxies, does the model look at the core and colour, or at the tidal tails? | gradients and activations | Grad-CAM, Integrated Gradients (two methods, compared), colour attribution from a grey baseline |
+| Hypothesis 1 | On irregular galaxies, does the model look at the core and colour, or at the tidal tails? | gradients and activations | Grad-CAM, Integrated Gradients (two methods, compared), colour attribution from a grey baseline, checked with other baselines and a deletion test |
 | Hypothesis 2 | Does the model need the arms to say Spiral? | features, logits, gradients | arm-removal edit with the path through feature space, Grad-CAM on arms vs gaps between arms |
 | Hypothesis 3 | Are irregulars their own group inside the model? | features after every stage | linear probes per stage, silhouette, t-SNE map, axis position vs volunteer votes |
 

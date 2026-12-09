@@ -116,4 +116,4 @@ We compare the 85 irregulars the model calls Spiral (49) or Elliptical (36) with
 
 # 6. Use of AI in this phase
 
-Claude Code proposed the techniques and wrote all code. We checked the setup against Phase I, looked at the edited images, and questioned the results. The most important corrections came from looking at images and charts: the too-round arm-removal edit, figure titles written before looking at the maps, and the disagreement between Grad-CAM and Integrated Gradients. Details are in the [Phase II AI-use log](../ai-interactions/phase_2_ai-use-log.md).
+Claude Code proposed the techniques and wrote all code. We checked the setup against Phase I, looked at the edited images, and questioned the results. The most important corrections came from looking at images and charts: the too-round arm-removal edit, the streaks caused by close neighbours, figure titles written before looking at the maps, and the disagreement between Grad-CAM and Integrated Gradients. Details are in the [Phase II AI-use log](../ai-interactions/phase_2_ai-use-log.md).
