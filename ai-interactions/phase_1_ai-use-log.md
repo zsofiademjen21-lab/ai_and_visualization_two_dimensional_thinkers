@@ -479,7 +479,7 @@ Claude corrected the findings page, report, reflection, slides and figures.
 ## Failure patterns we saw
 
 **Following the task**
-- The AI fills gaps in the task with its own approach, even when that breaks the task rules.
+- The AI fills gaps in the task with its own approach, even when that does not fit the task.
 - The AI tends to keep going deeper into the current topic instead of moving on.
 
 **Code and numbers**

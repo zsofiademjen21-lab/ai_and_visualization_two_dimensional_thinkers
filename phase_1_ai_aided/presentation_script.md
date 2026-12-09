@@ -60,7 +60,7 @@ Irregular answers are fragile. Just rotating by 90 degrees changes many of them,
 Just as important: what didn't change anything. Making red irregulars bluer: still 32% Elliptical. So colour is not the cause, even though it looked like one; a smoother shape is the likely reason. A pattern in the data is not a cause: only the edit tells them apart.
 
 **Slide 18: What the two AI tools did, and where we had to step in**
-ChatGPT proposed experiments and made every edited image. Claude Code read the author's code, built the pipeline and ran the tests. But it broke the black-box rule once and its own label judgement was wrong, and both kept digging into one topic, so we decided when to move on. The AI was best at proposing tests and worst at judging images by eye.
+ChatGPT proposed experiments and made every edited image. Claude Code read the author's code, built the pipeline and ran the tests. But its first map used the model's internal features, which belong to Phase II, so we replaced it. Its own label judgement was wrong, and both tools kept digging into one topic, so we decided when to move on. The AI was best at proposing tests and worst at judging images by eye.
 
 ## Comparison and conclusion (~1:00)
 

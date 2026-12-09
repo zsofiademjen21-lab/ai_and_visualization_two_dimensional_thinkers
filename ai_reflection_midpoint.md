@@ -28,7 +28,7 @@ Both. Building the pipeline and the interactive pages was much faster than writi
 - a measurement bug that gave plausible-looking but wrong numbers;
 - summary sentences that made results look stronger than they were;
 - artefacts in edited test images;
-- a map that broke the Phase I rules.
+- a first map built from the model's internal features, which belong to Phase II, so we replaced it.
 
 Checking is quicker than building, but it is real work. It only works if you know what the right answer should roughly look like.
 
@@ -46,7 +46,7 @@ Checking is quicker than building, but it is real work. It only works if you kno
 - When asked to check its own output (screenshots, sanity checks), it finds many of its own mistakes.
 
 **Limitations**
-- It fills gaps with "standard practice" even when that breaks the task rules.
+- It fills gaps with "standard practice" even when that does not fit the task, so the task description has to be given up front.
 - It can produce numbers and sentences that look right but aren't.
 - Its judgement of images is not a substitute for a human check.
 - Without clear instructions, its first output is often too detailed for presenting.

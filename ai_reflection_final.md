@@ -39,7 +39,7 @@ Full records: [Phase I AI-use log](ai-interactions/phase_1_ai-use-log.md), [Phas
 **2a. Did AI help with design alternatives, implementation or refinement?** Yes, mostly with implementation and refinement. Building the linked explorer by hand would not have been possible in the time. The AI also simplified the findings page when we asked, rewrote it for readers without a machine-learning background, and added n and legends to every chart. In Phase II it made the figures directly from the results, so we could redo them after every fix.
 
 **2b. Were there inappropriate suggestions or implementation issues?**
-- *Phase I:* the first map was built from the model's internal features, which breaks the black-box rule of Phase I. The first findings page was far too detailed. The AI renamed "Irregular" to "disturbed" without telling us. Several charts had overlapping labels that only showed when rendered.
+- *Phase I:* the first map was built from the model's internal features, which belong to Phase II, so we replaced it with one based only on the model's outputs. The first findings page was far too detailed. The AI renamed "Irregular" to "disturbed" without telling us. Several charts had overlapping labels that only showed when rendered.
 - *Phase II:* Grad-CAM often lit up empty sky instead of the galaxy. We kept one figure as a failed design with an explanation. The first figure titles were written before the AI had looked at the maps, and they claimed too much.
 
 ## 3. Did both pairs reach similar findings?
@@ -68,7 +68,7 @@ Yes, for the main results. Both found the irregular blind spot in Phase I. In Ph
 
 **4c. How our way of working evolved, and best practices**
 
-In Phase I we started open-ended, and the AI filled the gaps with its own standard approach, even where that broke the task rules. Over time we gave it the rules up front, asked for simpler output for a clear audience, and asked it to test claims instead of describing patterns. In Phase II we started with exact questions, checked the setup against Phase I before any analysis, and looked at the edited test images before every run. Late in Phase II we went back to the check pictures and found a second bug that the first check had missed.
+In Phase I we started open-ended, and the AI filled the gaps with its own standard approach, even where that did not fit the task. Over time we gave it the rules up front, asked for simpler output for a clear audience, and asked it to test claims instead of describing patterns. In Phase II we started with exact questions, checked the setup against Phase I before any analysis, and looked at the edited test images before every run. Late in Phase II we went back to the check pictures and found a second bug that the first check had missed.
 
 Best practices we found:
 1. Give the AI the exact task rules and questions at the start.
