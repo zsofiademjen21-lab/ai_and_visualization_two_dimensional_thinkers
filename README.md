@@ -34,7 +34,7 @@ The model was trained on a random 80/20 split. We rebuilt the same split (seed 4
 | Phase I | Zsófia and Livia | Daniel |
 | Phase II | Daniel | Livia and Zsófia |
 
-Bence Kovács dropped out of the course. In Phase II, Daniel did the AI-aided part, and Zsófia worked in the human-only pair with Livia. Zsófia only helped Daniel with the summaries and the report. Details are in [`team-info.json`](team-info.json) and [`workload.json`](workload.json).
+Bence Kovács dropped out of the course. In Phase II, Daniel did the AI-aided part, and Zsófia worked in the human-only pair with Livia. As Daniel had to work alone, both in the human-only part of Phase I and in the AI-aided part of Phase II, we wanted to even out the workload. So Zsófia and Livia did the summary files, the presentation slides and the videos. Daniel still did the AI-aided analysis on his own, so the two pairs' analyses were done by different people. With this, all three of us contributed about equally, and the workload is split evenly. Choosing the model and dataset, the Phase II questions, comparing the two pairs' results and the AI reflections were done together. Details are in [`team-info.json`](team-info.json) and [`workload.json`](workload.json).
 
 ## Where to start
 
