@@ -1,5 +1,7 @@
 # Phase I: How does the model behave? (AI-aided pair)
 
+**AI-aided pair:** Zsófia Demjén-Nagy (k12413807), Livia Koch (k09956227)
+
 **Model.** [zev-walker/astrovision-advanced](https://huggingface.co/zev-walker/astrovision-advanced) is a Zoobot (ConvNeXt-Nano) image classifier. It was fine-tuned on Galaxy10 DECals and sorts galaxy images into five classes: Spiral, Elliptical, Edge-on Disk, Irregular and Merger. (The Irregular class is called "Disturbed Galaxies" in the original Galaxy10 labels; we use the model's name.) The author reports a single number: 92.9% validation accuracy.
 
 We used two AI tools, each in a separate line of work:

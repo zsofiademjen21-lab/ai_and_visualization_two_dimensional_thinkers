@@ -1,5 +1,7 @@
 # AI-aided pair: Vis4AI on AstroVision-Advanced
 
+**AI-aided pair:** Zsófia Demjén-Nagy (k12413807), Livia Koch (k09956227)
+
 ## Task
 
 In Phase I, we tested the model on galaxy images to understand what it does well and where it makes mistakes. We looked for patterns in its predictions and investigated which factors affect its results.
