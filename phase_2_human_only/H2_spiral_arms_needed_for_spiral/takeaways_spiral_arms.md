@@ -42,6 +42,11 @@ Each region was blurred separately. The whole galaxy was also blurred as
 a reference condition. The Spiral classification confidence was recorded
 for each modified image.
 
+Of the 10 spirals, 9 have more than 90% Spiral confidence in the
+original image (galaxy 12471 has 60%). After blurring the outer annulus,
+7 of 10 stay above 90% (10752, 8498 and 9249 drop below). After blurring
+the whole galaxy, only 2 of 10 stay above 90% (8519 and 8552).
+
 **Takeaway:** For the Galaxy10 examples, blurring the outer annulus
 often had little effect on Spiral confidence, whereas blurring the
 central region could have a larger effect. The effect varied between
