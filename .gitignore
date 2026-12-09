@@ -234,3 +234,7 @@ phase_2_human_only/*/results/*.np[yz]
 
 # Phase II AI-aided: cached images, features and maps (large)
 phase_2_ai_aided/cache/
+ai_and_vis_final_video.mp4
+final_presentation_with_audio.pptx
+final_presentation_.mp4
+final_presentation_script.md
