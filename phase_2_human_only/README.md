@@ -21,7 +21,7 @@ normal, labelled by eye in Phase I) and compare them with the 114 correct ones a
 spirals and ellipticals.
 
 **Result: partly true.** The model sees the disturbed outer parts, but the bright centre wins.
-- The evidence for the wrong answer sits in the core; the outer parts hold evidence for Irregular.
+- The evidence for the wrong answer sits in the core, and the outer parts hold evidence for Irregular.
 - Covering the core makes 83% of the disturbed-looking wrong galaxies Irregular, more than the
   reference groups (about 55%, Fisher p = 0.02).
 - Covering the outskirts of the correct ones drops their Irregular probability from 0.95 to 0.30.
@@ -84,7 +84,7 @@ Install the packages and download the dataset as described in the [main README](
 `models/zoobot_finetuned.ckpt` at the repository root (two folders above each notebook), and the
 Phase I results in `../../phase_1_human_only/results/`. Each notebook runs on its own: both repeat
 the same setup (validation split, model, groups) before their own analysis. The first run caches
-the validation images in `results/validation_images.npy` (about 700 MB); H1 also caches its
+the validation images in `results/validation_images.npy` (about 700 MB). H1 also caches its
 occlusion maps (`h1_maps.npz`) and H3 the features of all images (`features.npz`). These files are
 not in git.
 

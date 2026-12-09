@@ -18,7 +18,7 @@ Group project for the course *AI and Visualization*. We use visualisation to und
 | Irregular | Disturbed | 1,081 | 205 |
 | Merger | Merging | 1,853 | 410 |
 
-The model was trained on a random 80/20 split. We rebuilt the same split (seed 42) and evaluate on the 3,547 validation images the model never saw during training. Some analyses also use the volunteer votes from the public Galaxy Zoo DECaLS catalogues ([Walmsley et al. 2022](https://zenodo.org/records/4573248)) to check how strongly the volunteers supported a label, only about 46% of the Galaxy10 galaxies are in these catalogues.
+The model was trained on a random 80/20 split. We rebuilt the same split (seed 42) and evaluate on the 3,547 validation images the model never saw during training. Some analyses also use the volunteer votes from the public Galaxy Zoo DECaLS catalogues ([Walmsley et al. 2022](https://zenodo.org/records/4573248)) to check how strongly the volunteers supported a label. Only about 46% of the Galaxy10 galaxies are in these catalogues.
 
 ## Team
 
@@ -27,7 +27,7 @@ The model was trained on a random 80/20 split. We rebuilt the same split (seed 4
 | Zsófia Demjén-Nagy | k12413807 |
 | Livia Koch | k09956227 |
 | Daniel Morgunov | k12141900 |
-| Bence Kovács | K12245534 | (dropped out)
+| Bence Kovács (dropped out) | K12245534 |
 
 | Phase | AI-aided | Human-only |
 |---|---|---|

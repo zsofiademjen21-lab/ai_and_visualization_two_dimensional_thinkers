@@ -44,7 +44,7 @@ Full records: [Phase I AI-use log](ai-interactions/phase_1_ai-use-log.md), [Phas
 
 ## 3. Did both pairs reach similar findings?
 
-Yes, for the main results. Both found the irregular blind spot in Phase I. In Phase II both found that the bright core carries the evidence for the wrong answer, that colour is not why red irregulars are called Elliptical, that Irregular has no clear group of its own inside the model, and that Grad-CAM does not show the spiral arms.
+Yes, for the main results. Both found the irregular blind spot in Phase I. In Phase II both found that the tidal tails do not decide the answer (the human-only pair showed directly that covering the core changes it), that colour is not why red irregulars are called Elliptical, that Irregular has no clear group of its own inside the model, and that Grad-CAM does not show the spiral arms.
 
 **3a. Findings one pair overlooked**
 - *Only we:* loss of detail turns galaxies into "Elliptical" (Phase I). With the arms removed, 51% of spirals are still called Spiral, and the flat disc is the main cue left. The information to recognise irregulars is mostly missing from the features (probe 64% vs 92–97%). Colour pushes missed irregulars towards Spiral.
@@ -82,4 +82,4 @@ Best practices we found:
 
 ## 5. Summary
 
-Both pairs found the same main results in both phases, so AI was not needed to find the irregular blind spot or the role of the core. AI made the analysis much broader and moved us from observing to testing: recolouring and the volunteers' votes in Phase I, the arm-removal edit and the probes in Phase II. But the AI's first versions were often wrong in ways that looked right. What we could finally claim was decided by human checks, mostly by looking at images.
+Both pairs found the same main results in both phases, so AI was not needed to find the irregular blind spot or that the tails do not decide the answer. AI made the analysis much broader and moved us from observing to testing: recolouring and the volunteers' votes in Phase I, the arm-removal edit and the probes in Phase II. But the AI's first versions were often wrong in ways that looked right. What we could finally claim was decided by human checks, mostly by looking at images.
