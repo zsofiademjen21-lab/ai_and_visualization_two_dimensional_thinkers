@@ -145,7 +145,7 @@ This looks like memorisation: the model seems to have remembered the few example
 
 Averaged over all predictions, the model's confidence matches its accuracy well: the average calibration gap is 2%. But **86 of its 252 mistakes (34%)** are made with at least 90% confidence, so confidence cannot be used to catch them. 39 of these 86 are irregular galaxies.
 
-**Are these mistakes really wrong labels?** Galaxy10's labels come from Galaxy Zoo volunteer votes, and the vote counts are public for about 45% of the galaxies (Galaxy Zoo DECaLS, Walmsley et al. 2022). For each of the model's 202 mistakes that have votes (82 on validation and 120 on training images), we compared how many volunteers supported the label with how many supported the model's answer:
+**Are these mistakes really wrong labels?** Galaxy10's labels come from Galaxy Zoo volunteer votes, and the vote counts are public for about 46% of the galaxies (Galaxy Zoo DECaLS, Walmsley et al. 2022). For each of the model's 202 mistakes that have votes (82 on validation and 120 on training images), we compared how many volunteers supported the label with how many supported the model's answer:
 
 | Volunteers' verdict | Share of mistakes |
 |---|---|
@@ -193,7 +193,7 @@ Colour is the important case. In the real images, red irregular galaxies *are* c
 
 - **High confidence:** the measured effects in takeaways 1–4 and 7. Two explanations are interpretations rather than tested results: that rarity causes the weak rare classes, and that the gap in takeaway 4 is memorisation. Each rests on hundreds of images, holds on both the training and the validation data, and in most cases the cause was tested by editing images.
 - **Medium confidence:** takeaway 6. We rebuilt the map from three other random starting layouts: the same bridges, the hidden group in the Spiral region and the density result came back each time, but the exact number of regions changed (38–46), so we report the structure, not the counts.
-- **Checked with volunteer votes:** wrong labels explain only about 10% of the mistakes. This rests on the 45% of galaxies with public votes and on an approximate mapping from the Galaxy Zoo questions to our five classes (see `claude/src/volunteer_votes.py`).
+- **Checked with volunteer votes:** wrong labels explain only about 10% of the mistakes. This rests on the 46% of galaxies with public votes and on an approximate mapping from the Galaxy Zoo questions to our five classes (see `claude/src/volunteer_votes.py`).
 - **Measurements are rough proxies.** Size, roundness and colour are measured with simple image statistics, and atmospheric blur makes small galaxies look rounder.
 - **Edited images can contain artefacts.** We checked every edit visually before running the tests, and fixed two artificial-looking edits.
 - **Possible pretraining overlap.** The model's encoder was pretrained on the same sky survey, so it may have seen validation images before. This could inflate the 92.9%.
