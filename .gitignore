@@ -221,8 +221,8 @@ __marimo__/
 human_only/results/validation_images.npy
 
 data/
-!phase_2_human_only/H3_spiral_arms_needed_for_spiral/data/
-phase_2_human_only/H3_spiral_arms_needed_for_spiral/data/test.txt
+!phase_2_human_only/H2_spiral_arms_needed_for_spiral/data/
+phase_2_human_only/H2_spiral_arms_needed_for_spiral/data/test.txt
 models/*
 !models/*.ckpt
 # OS / Office junk
