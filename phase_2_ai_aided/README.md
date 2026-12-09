@@ -1,6 +1,6 @@
 # AI-aided pair: Phase II
 
-**AI-aided pair:** Daniel Morgunov (k12141900), Zsófia Demjén-Nagy (k12413807)
+**AI-aided pair:** Daniel Morgunov (k12141900)
 
 In Phase II we open the model and use its internal information to answer the three questions we
 left open at the end of Phase I (last slide of the midpoint presentation):

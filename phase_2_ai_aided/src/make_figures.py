@@ -4,7 +4,7 @@ Colours: the class colours of Phase I (Spiral blue, Elliptical orange,
 Edge-on green, Irregular purple, Merger red). Where only Irregular matters, it is purple and
 everything else grey. Class identity is never shown by colour alone: lines carry direct labels.
 
-Usage:  python src/make_figures.py [h1|h2|h3 ...]   (default: all whose results exist)
+Usage:  python src/make_figures.py [h1|h2|h3|checks ...]   (default: all whose results exist)
 """
 import sys
 
@@ -398,9 +398,102 @@ def h1_colour():
     save(fig, "h1_colour.png")
 
 
+# ====================================================================== Hypothesis 1 checks (supplementary)
+CHECK_GROUPS = ["Irregular, correct", "Irregular → Spiral", "Irregular → Elliptical", "Spiral, correct", "Elliptical, correct"]
+FRACTIONS = [0, .01, .02, .05, .1, .2, .3, .5]
+# methods are not classes, so they get no class colour: ink for Integrated Gradients, brown for Grad-CAM,
+# grey for the random reference. Line style and direct labels carry the identity as well.
+METHODS = [("IG (sky)", "Integrated Gradients", INK, "-", "o"),
+           ("IG (three baselines)", "Integrated Gradients,\nthree baselines", INK, ":", None),
+           ("Grad-CAM", "Grad-CAM", "#8c564b", "-", "s"),
+           ("random", "random patches", "#9e9e9e", "--", "^")]
+
+
+def checks():
+    d = pd.read_csv(RESULTS / "h1_deletion.csv")
+    cols = [c for c in d.columns if c.startswith("p_")]
+
+    # 1. deletion test
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(13, 4.6), gridspec_kw=dict(width_ratios=[1.25, 1]))
+    ax.axvspan(0.2, 0.5, color="#f4f4f4", lw=0, zorder=0)
+    ax.text(0.36, 0.97, "patchy images no longer look\nlike galaxies: random breaks too", ha="center", va="top",
+            fontsize=8.5, color=MUTED)
+    ends = {}
+    for key, label, colour, ls, marker in METHODS:
+        y = d[d["order"] == key][cols].mean().values
+        ax.plot(FRACTIONS, y, color=colour, ls=ls, lw=2, marker=marker, ms=6 if marker else 0, **RING, zorder=3)
+        ends[label] = y
+    for label in ["Integrated Gradients", "Grad-CAM", "random patches"]:
+        ax.text(0.515, ends[label][-1], label, fontsize=8.5, color=INK, va="center")
+    ax.annotate("three baselines: same curve", (0.02, ends["Integrated Gradients,\nthree baselines"][2]), (0.06, 0.12),
+                fontsize=8.5, color=MUTED, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
+    ax.set_xlim(-0.01, 0.5)
+    ax.set_xticks(FRACTIONS[3:] + [0], [f"{x:.0%}" for x in FRACTIONS[3:] + [0]])
+    ax.set_ylim(0, 1)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+    ax.set_xlabel("share of 8 × 8 px patches replaced by sky, most important first")
+    ax.set_ylabel("probability of the predicted class (mean)")
+    subtitle(ax, f"all {d['idx'].nunique()} galaxies of the Hypothesis 1 sample")
+
+    early = cols[:5]
+    d["early"] = np.trapezoid(d[early].values, FRACTIONS[:5], axis=1) / 0.1
+    table = d.pivot_table(index="group", columns="order", values="early").reindex(CHECK_GROUPS)
+    n = d.drop_duplicates("idx")["group"].value_counts()
+    for key, label, colour, ls, marker in METHODS:
+        if key == "IG (three baselines)":
+            continue
+        bx.scatter(table[key], range(len(table)), s=60, color=colour, marker=marker, ec="white", lw=1.2, zorder=3,
+                   label=label)
+    for k, g in enumerate(table.index):
+        bx.plot([table.loc[g].min(), table.loc[g].max()], [k, k], color="#dcdcdc", lw=1.2, zorder=1)
+    bx.set_yticks(range(len(table)), [f"{g}  (n={n[g]})" for g in table.index])
+    bx.invert_yaxis()
+    bx.set_xlim(0, 1)
+    bx.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+    bx.set_xlabel("mean probability while the first 10% are deleted\n(lower = the map found what the model uses)")
+    bx.legend(loc="center left", bbox_to_anchor=(1.0, 0.5), handletextpad=0.3)
+    bx.grid(axis="y", visible=False)
+    subtitle(bx, "per group: Grad-CAM is barely better than random for recognised irregulars")
+    fig.suptitle("Deleting what Integrated Gradients marks breaks the prediction fastest",
+                 x=0.01, ha="left", fontweight="bold", fontsize=12)
+    fig.subplots_adjust(top=0.84, wspace=0.75)
+    save(fig, "h1_check_deletion.png")
+
+    # 2. other baselines
+    sky = pd.read_csv(RESULTS / "h1_ig_regions.csv").assign(baseline="sky")
+    b = pd.concat([sky[["idx", "group", "baseline", "core", "outskirts"]],
+                   pd.read_csv(RESULTS / "h1_ig_baselines.csv")[["idx", "group", "baseline", "core", "outskirts"]]])
+    med = b.groupby(["group", "baseline"])[["core", "outskirts"]].median()
+    bases = [("sky", "sky (as in the report)", "o", INK), ("blurred", "blurred image", "s", "#8c564b"),
+             ("noisy sky", "sky with noise", "^", "#9e9e9e"), ("three baselines", "average of the three", "D", MUTED)]
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.2), sharey=True)
+    for ax, region, title in [(axes[0], "core", "core (< 0.75 r50)"), (axes[1], "outskirts", "outskirts (2–4 r50), where tails are")]:
+        for j, (key, label, marker, colour) in enumerate(bases):
+            y = np.arange(len(CHECK_GROUPS)) + (j - 1.5) * 0.12
+            ax.scatter([med.loc[(g, key), region] for g in CHECK_GROUPS], y, s=46, marker=marker, color=colour,
+                       ec="white", lw=1, zorder=3, label=label)
+        if region == "outskirts":
+            ax.axvline(1, color=INK, lw=0.9, ls="--")
+            ax.text(1.02, -0.55, "fair share", fontsize=8.5, color=INK, va="bottom")
+            ax.set_xlim(0, 1.6)
+        else:
+            ax.set_xlim(0, 85)
+        ax.set_xlabel(f"attention density in the {title}\n(1 = share in proportion to area)")
+        ax.grid(axis="y", visible=False)
+    n = sky["group"].value_counts()
+    axes[0].set_yticks(range(len(CHECK_GROUPS)), [f"{g}  (n={n[g]})" for g in CHECK_GROUPS])
+    axes[0].invert_yaxis()
+    axes[1].legend(loc="center left", bbox_to_anchor=(1.02, 0.5), title="Integrated Gradients\nbaseline")
+    subtitle(axes[0], "median per group, 305 galaxies")
+    fig.suptitle("With every baseline the core leads, and the outskirts stay below fair share in all but one case",
+                 x=0.01, ha="left", fontweight="bold", fontsize=12)
+    fig.subplots_adjust(top=0.84, wspace=0.08)
+    save(fig, "h1_check_baselines.png")
+
+
 def main():
-    wanted = sys.argv[1:] or ["h1", "h2", "h3"]
-    needs = {"h1": "h1_ig_regions.csv", "h2": "h2_fade.csv", "h3": "h3_points.csv"}
+    wanted = sys.argv[1:] or ["h1", "h2", "h3", "checks"]
+    needs = {"h1": "h1_ig_regions.csv", "h2": "h2_fade.csv", "h3": "h3_points.csv", "checks": "h1_deletion.csv"}
     for name in wanted:
         if (RESULTS / needs[name]).exists():
             globals()[name]()

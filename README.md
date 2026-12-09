@@ -32,9 +32,9 @@ The model was trained on a random 80/20 split. We rebuilt the same split (seed 4
 | Phase | AI-aided | Human-only |
 |---|---|---|
 | Phase I | Zsófia and Livia | Daniel |
-| Phase II | Daniel and Zsófia | Livia and Zsófia |
+| Phase II | Daniel | Livia and Zsófia |
 
-Bence Kovács dropped out of the course. In Phase II, Zsófia worked in the human-only pair with Livia and also helped Daniel in the AI-aided pair. Details are in [`team-info.json`](team-info.json) and [`workload.json`](workload.json).
+Bence Kovács dropped out of the course. In Phase II, Daniel did the AI-aided part, and Zsófia worked in the human-only pair with Livia. Zsófia only helped Daniel with the summaries and the report. Details are in [`team-info.json`](team-info.json) and [`workload.json`](workload.json).
 
 ## Where to start
 
@@ -48,6 +48,8 @@ Bence Kovács dropped out of the course. In Phase II, Zsófia worked in the huma
 **Phase II (white-box)**
 - **AI-aided pair:** [`phase_2_ai_aided/report_phase2.md`](phase_2_ai_aided/report_phase2.md), with code, results and figures described in [its README](phase_2_ai_aided/README.md).
 - **Human-only pair:** [`phase_2_human_only/README.md`](phase_2_human_only/README.md), with one folder per hypothesis.
+- **AI reflection (whole project):** [`ai_reflection_final.md`](ai_reflection_final.md).
+- **Supplementary material:** [`suppl.md`](suppl.md), with robustness checks and edit checks that did not fit into the presentation.
 
 The HTML pages are self-contained: they need no server and no downloads.
 
@@ -63,6 +65,8 @@ The HTML pages are self-contained: they need no server and no downloads.
 | [`phase_2_human_only/`](phase_2_human_only/) | Human-only pair's Phase II work: one folder per hypothesis (H1, H2, H3), each with its notebook and figures |
 | [`ai-interactions/`](ai-interactions/) | AI-use logs for [Phase I](ai-interactions/phase_1_ai-use-log.md) and [Phase II](ai-interactions/phase_2_ai-use-log.md): prompts, AI answers and what we checked or changed |
 | [`ai_reflection_midpoint.md`](ai_reflection_midpoint.md) | Midpoint reflection on working with AI, including a comparison with the human-only pair |
+| [`suppl.md`](suppl.md) | Supplementary visualisations and findings for the final presentation |
+| [`ai_reflection_final.md`](ai_reflection_final.md) | Final reflection on working with AI over both phases, including a comparison with the Phase II human-only pair |
 | `data/` | Shared dataset (gitignored, see below) |
 | `models/` | Shared model checkpoint, stored with Git LFS (see below) |
 
