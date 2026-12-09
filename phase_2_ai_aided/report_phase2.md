@@ -100,11 +100,11 @@ I compare the 85 irregulars the model calls Spiral (49) or Elliptical (36) with 
 
 # 4. Summary of answers
 
-| | Question | Answer |
-|---|---|---|
-| Hypothesis 1 | core and colour, or tidal tails? | not mainly the tails (outskirts below their fair share in every group, both methods). For Spiral answers colour supports the wrong answer (the core's role is shown by Grad-CAM only), for Elliptical answers colour plays no role |
-| Hypothesis 2 | does it need the arms to say Spiral? | partly: without arms 51% are still Spiral, then mainly the flat disc decides, colour helps a little |
-| Hypothesis 3 | are irregulars their own group? | no: silhouette −0.05, probe recall 64% vs 92–97%. Position follows spiral/smooth votes, not disturbance votes |
+| | Question | Expected (from Phase I) | Result | Answer |
+|---|---|---|---|---|
+| Hypothesis 1 | core and colour, or tidal tails? | the model relies on the core and colour, not on the tails | **partly confirmed:** not the tails (confirmed), colour matters only for Spiral answers (contradicted for Elliptical answers), core only a hint | not mainly the tails (outskirts below their fair share in every group, both methods). For Spiral answers colour supports the wrong answer (the core's role is shown by Grad-CAM only), for Elliptical answers colour plays no role |
+| Hypothesis 2 | does it need the arms to say Spiral? | yes, loss of detail (the arms) turns spirals into Elliptical | **partly confirmed:** the arms matter, but half of the spirals stay Spiral without them | partly: without arms 51% are still Spiral, then mainly the flat disc decides, colour helps a little |
+| Hypothesis 3 | are irregulars their own group? | no, missed irregulars sit with spirals and ellipticals | **confirmed** | no: silhouette −0.05, probe recall 64% vs 92–97%. Position follows spiral/smooth votes, not disturbance votes |
 
 # 5. Confidence and limitations
 

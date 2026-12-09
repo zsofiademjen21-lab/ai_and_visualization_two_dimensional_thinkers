@@ -491,9 +491,68 @@ def checks():
     save(fig, "h1_check_baselines.png")
 
 
+# ====================================================================== input-output example (problem context)
+def context():
+    """One typical validation galaxy per class, plus one typical mistake, with the model's five probabilities.
+
+    'Typical' = the correctly classified galaxy whose confidence is closest to the median confidence of
+    its class, so the examples are not hand-picked best cases.
+    """
+    from common import validation_images, validation_table
+    table = validation_table()
+    images = validation_images(table)
+    probs = [c for c in table.columns if c.startswith("p_")]
+    picks = []
+    for c in SHORT:
+        part = table[(table["true"] == c) & table["correct"]]
+        picks.append((part.iloc[(part["confidence"] - part["confidence"].median()).abs().argmin()], False))
+    wrong = table[(table["true"] == "Irregular") & (table["predicted"] == "Spiral")]
+    picks.append((wrong.iloc[(wrong["confidence"] - wrong["confidence"].median()).abs().argmin()], True))
+
+    fig, axes = plt.subplots(2, len(picks), figsize=(2.15 * len(picks), 4.6), gridspec_kw=dict(height_ratios=[1, 0.62]))
+    for k, (row, mistake) in enumerate(picks):
+        ax, bx = axes[0, k], axes[1, k]
+        ax.imshow(images[row["pos"]])
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for side in ax.spines.values():
+            side.set_visible(not mistake)
+            side.set_color("#bdbdbd")
+        if mistake:
+            for side in ["top", "bottom", "left", "right"]:
+                ax.spines[side].set_visible(True)
+                ax.spines[side].set_color(INK)
+                ax.spines[side].set_linewidth(2.5)
+        ax.set_title(f"label: {row['true']}", fontsize=9.5, color=INK, loc="center")
+        ax.grid(False)
+        p = row[probs].values.astype(float)
+        bx.barh(range(5), p, color=[COLOUR[c] if c == row["predicted"] else GREY for c in SHORT], height=0.62)
+        bx.set_xlim(0, 1)
+        bx.set_yticks(range(5), SHORT if k == 0 else [""] * 5, fontsize=8.5)
+        bx.invert_yaxis()
+        bx.set_xticks([0, 0.5, 1], ["0", "", "100%"], fontsize=8)
+        bx.grid(axis="y", visible=False)
+        top = p.argmax()
+        if p[top] >= 0.6:      # label inside the bar
+            bx.text(p[top] - 0.03, top, f"{p[top]:.0%}", va="center", ha="right", fontsize=8.5, color="white",
+                    fontweight="bold")
+        else:
+            bx.text(p[top] + 0.03, top, f"{p[top]:.0%}", va="center", ha="left", fontsize=8.5, color=INK)
+        bx.set_title(("wrong: " if mistake else "answer: ") + row["predicted"], fontsize=9.5, loc="center",
+                     color=INK, fontweight="bold" if mistake else "normal")
+    axes[1, 0].set_ylabel("model's probability", fontsize=8.5)
+    fig.suptitle("Input: a 256 × 256 px colour image of one galaxy.  Output: a probability for each of the five classes",
+                 x=0.01, ha="left", fontweight="bold", fontsize=12)
+    fig.text(0.01, 0.905, "Typical validation galaxies (confidence closest to their class's median) and, on the right, a typical "
+             "mistake (black frame): an Irregular galaxy called Spiral", fontsize=9, color=MUTED)
+    fig.subplots_adjust(top=0.82, hspace=0.42, wspace=0.2)
+    save(fig, "input_output_example.png")
+
+
 def main():
-    wanted = sys.argv[1:] or ["h1", "h2", "h3", "checks"]
-    needs = {"h1": "h1_ig_regions.csv", "h2": "h2_fade.csv", "h3": "h3_points.csv", "checks": "h1_deletion.csv"}
+    wanted = sys.argv[1:] or ["h1", "h2", "h3", "checks", "context"]
+    needs = {"h1": "h1_ig_regions.csv", "h2": "h2_fade.csv", "h3": "h3_points.csv", "checks": "h1_deletion.csv",
+             "context": "h3_points.csv"}
     for name in wanted:
         if (RESULTS / needs[name]).exists():
             globals()[name]()
