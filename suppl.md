@@ -41,7 +41,7 @@ Visualisations and findings that support the final presentation but did not fit 
 **Findings**
 - **The core leads with every baseline** (median density 28–75). The blurred baseline lowers it for ellipticals and for irregulars called Elliptical, but it stays far above the other regions.
 - **The outskirts stay below fair share** in every group and with every baseline, with one exception: correct ellipticals with the blurred baseline (1.11).
-- The blurred baseline gives the outskirts about 2–3 times more credit than the sky baseline (recognised irregulars 0.69 vs 0.25). So the exact values depend on the baseline, but the conclusion "the model does not rely mainly on the tidal tails" does not.
+- The blurred baseline gives the outskirts about 3 times more credit than the sky baseline (2.7–4.3×, recognised irregulars 0.69 vs 0.25). So the exact values depend on the baseline, but the conclusion "the model does not rely mainly on the tidal tails" does not.
 - Completeness check (the attributions should add up to the change in the logit): error 0.2% with the blurred baseline, 10% with noisy sky and 9% with the sky baseline.
 
 ---
