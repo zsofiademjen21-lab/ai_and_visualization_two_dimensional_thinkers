@@ -6,6 +6,20 @@ Group project for the course *AI and Visualization*. We use visualisation to und
 
 [zev-walker/astrovision-advanced](https://huggingface.co/zev-walker/astrovision-advanced) is a Zoobot (ConvNeXt-Nano) galaxy morphology classifier, fine-tuned on [Galaxy10 DECals](https://zenodo.org/records/10845026). It sorts galaxy images into five classes: Spiral, Elliptical, Edge-on Disk, Irregular and Merger. The author reports 92.9% validation accuracy.
 
+## Dataset
+
+[Galaxy10 DECals](https://zenodo.org/records/10845026) (`Galaxy10_DECals.h5`, 2.7 GB) contains 17,736 colour images of galaxies from the DESI Legacy Imaging Surveys (DECaLS), each 256 × 256 pixels. Each image has one of 10 labels, based on votes of Galaxy Zoo volunteers. The model merges these into its five classes:
+
+| Model class | Galaxy10 labels | Images | Validation images |
+|---|---|---|---|
+| Spiral | Barred Spiral, Unbarred Tight Spiral, Unbarred Loose Spiral | 6,500 | 1,300 |
+| Elliptical | Round Smooth, In-between Round Smooth, Cigar Shaped Smooth | 5,006 | 984 |
+| Edge-on Disk | Edge-on without Bulge, Edge-on with Bulge | 3,296 | 648 |
+| Irregular | Disturbed | 1,081 | 205 |
+| Merger | Merging | 1,853 | 410 |
+
+The model was trained on a random 80/20 split. We rebuilt the same split (seed 42) and evaluate on the 3,547 validation images the model never saw during training. Some analyses also use the volunteer votes from the public Galaxy Zoo DECaLS catalogues ([Walmsley et al. 2022](https://zenodo.org/records/4573248)) to check how strongly the volunteers supported a label, only about 46% of the Galaxy10 galaxies are in these catalogues.
+
 ## Team
 
 | Name | Student ID |
