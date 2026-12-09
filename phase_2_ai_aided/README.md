@@ -20,14 +20,14 @@ Install the packages and download the dataset as described in the [main README](
 The code reuses the Phase I model loader and Phase I tables (`../phase_1_ai_aided/claude/`).
 Run from this folder, in this order:
 
-| Step | Command | Time on a 4-core CPU |
-|---|---|---|
-| Hypothesis 1 attribution (Grad-CAM on all 3,547 validation images, Integrated Gradients on 305) | `python src/h1_irregular_attention.py` | about 2 h |
-| Hypothesis 1 checks (Integrated Gradients from other baselines, deletion test, needs the Hypothesis 1 run first) | `python src/h1_checks.py` | about 2.5 h |
-| Hypothesis 2 arm removal (450 galaxies × 5 strengths) | `python src/h2_spiral_arms.py` | about 15 min |
-| Hypothesis 2 follow-up (grey and round versions of the arm-free spirals) | `python src/h2b_without_arms.py` | about 5 min |
-| Hypothesis 3 feature space (features of all stages, probes, t-SNE) | `python src/h3_feature_space.py` | about 10 min |
-| Figures | `python src/make_figures.py` | 1 min |
+| Step | Command |
+|---|---|
+| Hypothesis 1 attribution (Grad-CAM on all 3,547 validation images, Integrated Gradients on 305) | `python src/h1_irregular_attention.py` |
+| Hypothesis 1 checks (Integrated Gradients from other baselines, deletion test, needs the Hypothesis 1 run first) | `python src/h1_checks.py` |
+| Hypothesis 2 arm removal (450 galaxies × 5 strengths) | `python src/h2_spiral_arms.py` |
+| Hypothesis 2 follow-up (grey and round versions of the arm-free spirals) | `python src/h2b_without_arms.py` |
+| Hypothesis 3 feature space (features of all stages, probes, t-SNE) | `python src/h3_feature_space.py` |
+| Figures | `python src/make_figures.py` |
 
 The Hypothesis 1 and Hypothesis 2 scripts can be smoke-tested on a few images with `QUICK=1 python src/<script>.py`.
 The first script also caches the validation images in `cache/` (about 700 MB, not committed).

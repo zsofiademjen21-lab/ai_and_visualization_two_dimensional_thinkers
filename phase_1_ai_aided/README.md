@@ -36,7 +36,7 @@ Run these in order from the `phase_1_ai_aided/claude/` folder:
 
 | Step | Command |
 |---|---|
-| 1. Inference on all 17,736 images (about 40 min on CPU) | `python src/run_inference.py` |
+| 1. Inference on all 17,736 images | `python src/run_inference.py` |
 | 2. Measure input-image properties | `python src/input_properties.py` |
 | 3. Build the explorer data | `python src/build_explorer.py` |
 | 4. Image-editing tests (about 25 min) | `python src/perturbation_test.py`, `python src/perturbation_test2.py` |
