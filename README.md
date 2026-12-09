@@ -6,8 +6,6 @@ Group project for the course *AI and Visualization*. We use visualisation to und
 
 [zev-walker/astrovision-advanced](https://huggingface.co/zev-walker/astrovision-advanced) is a Zoobot (ConvNeXt-Nano) galaxy morphology classifier, a convolutional neural network (CNN), fine-tuned on [Galaxy10 DECals](https://zenodo.org/records/10845026). It sorts galaxy images into five classes: Spiral, Elliptical, Edge-on Disk, Irregular and Merger. The author reports 92.9% validation accuracy.
 
-![Input and output of the model](phase_2_ai_aided/figures/input_output_example.png)
-
 ## Dataset
 
 [Galaxy10 DECals](https://zenodo.org/records/10845026) (`Galaxy10_DECals.h5`, 2.7 GB) contains 17,736 colour images of galaxies from the DESI Legacy Imaging Surveys (DECaLS), each 256 × 256 pixels. Each image has one of 10 labels, based on votes of Galaxy Zoo volunteers. The model merges these into its five classes:
